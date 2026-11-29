@@ -1264,12 +1264,17 @@ code is also the tooling and testing. This is found under the src directory.
 
 The directories are:
 
-- `cmake`: CMake examples for adding OpenQMC as a dependency.
+- `cmake`: CMake install and package configuration.
 - `doxygen`: Extra static pages for Doxygen API documentation site.
+- `examples`: Examples for adding OpenQMC as a dependency, using CMake, C, Zig
+  and WebAssembly.
 - `images`: Documentation images generated using the tools and notebooks.
 - `include`: OpenQMC library source code.
+- `mkdocs`: Extra pages and assets for the MkDocs documentation site.
 - `python`: Jupyter notebooks and Python wrapper for tooling.
 - `scripts`: Utility scripts for command line and CI usage.
+- `specs`: Design specifications, such as for the C ABI.
+- `src`: Source for the C ABI library.
 - `src/tests`: Unit and statistical hypothesis testing.
 - `src/tools`: Project tooling for analysis and offline optimisation.
 - `tsc`: Project TSC process documentation.
