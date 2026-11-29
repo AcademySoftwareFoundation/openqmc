@@ -16,7 +16,6 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
-#include <cstring>
 
 namespace oqmc
 {
@@ -62,10 +61,11 @@ inline void SobolBnImpl::initialiseCache(void* cache)
 
 	auto typedCache = static_cast<CacheType*>(cache);
 
-	std::memcpy(typedCache->keyTable, bntables::sobol::keyTable,
-	            sizeof(bntables::sobol::keyTable));
-	std::memcpy(typedCache->rankTable, bntables::sobol::rankTable,
-	            sizeof(bntables::sobol::rankTable));
+	for(int i = 0; i < bntables::size; ++i)
+	{
+		typedCache->keyTable[i] = bntables::sobol::keyTable[i];
+		typedCache->rankTable[i] = bntables::sobol::rankTable[i];
+	}
 }
 
 inline SobolBnImpl::SobolBnImpl(State64Bit state, const CacheType* cache)

@@ -16,7 +16,6 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
-#include <cstring>
 
 namespace oqmc
 {
@@ -62,10 +61,11 @@ inline void LatticeBnImpl::initialiseCache(void* cache)
 
 	auto typedCache = static_cast<CacheType*>(cache);
 
-	std::memcpy(typedCache->keyTable, bntables::lattice::keyTable,
-	            sizeof(bntables::lattice::keyTable));
-	std::memcpy(typedCache->rankTable, bntables::lattice::rankTable,
-	            sizeof(bntables::lattice::rankTable));
+	for(int i = 0; i < bntables::size; ++i)
+	{
+		typedCache->keyTable[i] = bntables::lattice::keyTable[i];
+		typedCache->rankTable[i] = bntables::lattice::rankTable[i];
+	}
 }
 
 inline LatticeBnImpl::LatticeBnImpl(State64Bit state, const CacheType* cache)

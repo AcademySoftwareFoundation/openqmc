@@ -14,9 +14,10 @@ set -eo pipefail
 # Libraries the library may link.
 allowed_libraries='^(libc\.so\.6|/usr/lib/libSystem\.B\.dylib)$'
 
-# Symbols the library may import, ignoring the underscore prefix on macOS. The
-# aim is to reduce this to nothing.
-allowed_symbols='^_?(memcpy)$'
+# Symbols the library may import, ignoring the underscore prefix on macOS. A
+# Release build should import nothing; a Debug build imports the handler used
+# by assert.
+allowed_symbols='^$'
 
 # Number of functions in the C ABI. Update when the API changes.
 export_count=12

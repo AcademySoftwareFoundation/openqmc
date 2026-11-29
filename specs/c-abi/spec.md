@@ -293,7 +293,10 @@ effort and out of scope here.
 
 Since then, the `malloc` has been removed: `stochasticPmjInit` takes a
 caller-provided scratch buffer, which the PMJ samplers hold in their cache.
-The cache grows by 512 KiB, used only during initialisation.
+The cache grows by 512 KiB, used only during initialisation. The `memcpy`
+calls have also been replaced by plain copy loops, which compilers reduce to
+the same loads and stores, so the source no longer calls libc, except for
+`assert` in Debug builds.
 
 ## Build Integration
 

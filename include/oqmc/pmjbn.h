@@ -17,7 +17,6 @@
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
-#include <cstring>
 
 namespace oqmc
 {
@@ -68,10 +67,11 @@ inline void PmjBnImpl::initialiseCache(void* cache)
 	stochasticPmjInit(State64Bit::maxIndexSize, typedCache->samples,
 	                  typedCache->scratch);
 
-	std::memcpy(typedCache->keyTable, bntables::pmj::keyTable,
-	            sizeof(bntables::pmj::keyTable));
-	std::memcpy(typedCache->rankTable, bntables::pmj::rankTable,
-	            sizeof(bntables::pmj::rankTable));
+	for(int i = 0; i < bntables::size; ++i)
+	{
+		typedCache->keyTable[i] = bntables::pmj::keyTable[i];
+		typedCache->rankTable[i] = bntables::pmj::rankTable[i];
+	}
 }
 
 inline PmjBnImpl::PmjBnImpl(State64Bit state, const CacheType* cache)
