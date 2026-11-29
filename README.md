@@ -26,7 +26,7 @@ and is actively used in VFX production.
 
 ## Description
 
-This C++17 (CPU, GPU) header only library provides an API to deliver high
+This C++17 (CPU, CUDA) header only library provides an API to deliver high
 quality QMC sample points. The API aims to be compatible with a variety of
 common use cases found in production codebases. The library also provides
 multiple state of the art back-end implementations to minimise noise.
@@ -44,7 +44,7 @@ The project doesn't aim to:
 
 Project features are:
 
-- Supports different architectures (CPU, GPU, etc).
+- Supports different architectures (CPU, CUDA, etc).
 - Static interface / zero cost abstraction.
 - Solutions for different sampling use cases.
 - Supports progressive / adaptive pixel sampling.
@@ -54,8 +54,8 @@ Project features are:
 - Unit and statistical testing.
 - Modern [CMake](https://cmake.org/) based build system.
 - Header only C++ implementation.
-- Optional C ABI support.
-- No library or STL dependencies.
+- Language bindings via C ABI (C, Zig).
+- No dependencies beyond the C Standard Library.
 - Includes tools, docs and examples.
 
 The API lets you focus on writing graphics algorithms while getting bias-free
@@ -177,9 +177,10 @@ git clone git@github.com:AcademySoftwareFoundation/openqmc.git
 
 ## Adding to your project
 
-There are three methods for adding the library as an upstream dependency to
-another project. Examples of each are in the [examples/cmake](examples/cmake)
-directory. These are working examples and are continuously validated.
+There are three methods for adding the library as an upstream
+dependency to another C++ project. Examples of each of these are in the
+[examples/cmake](examples/cmake) directory. These are working examples and are
+continuously validated. For C and Zig, see the dedicated sections below.
 
 ### Add library as a submodule
 
@@ -309,6 +310,58 @@ can't bind to one another. The static `liboqmc` library does this for you.
 
 When compiling with hidden visibility, define `OQMC_CABI_EXPORT_SYMBOLS` to
 export only the C functions from a shared library.
+
+### Add Zig package
+
+Zig projects can depend on the library with the Zig package manager, which
+builds the C library from source without CMake. The package requires Zig 0.17.
+Add it to your `build.zig.zon` with:
+
+```bash
+zig fetch --save git+https://github.com/AcademySoftwareFoundation/openqmc#main
+```
+
+Then import the `oqmc` module in your `build.zig`. Importing the module also
+links the library.
+
+```zig
+const openqmc = b.dependency("openqmc", .{
+    .target = target,
+    .optimize = optimize,
+    .sampler = .pmjbn,
+});
+exe.root_module.addImport("oqmc", openqmc.module("oqmc"));
+```
+
+The module is translated from the C header, so the function definitions directly
+match the C API:
+
+```zig
+const oqmc = @import("oqmc");
+
+const cache = try gpa.alignedAlloc(u8, .of(u32), oqmc.oqmc_sampler_cache_size());
+defer gpa.free(cache);
+oqmc.oqmc_sampler_initialise_cache(cache.ptr);
+
+const pixel = oqmc.oqmc_sampler_create(x, y, 0, index, cache.ptr);
+const domain = oqmc.oqmc_sampler_new_domain(&pixel, 0);
+
+var sample: [2]f32 = undefined;
+oqmc.oqmc_sampler_draw_sample_f(&domain, sample.len, &sample);
+```
+
+The package options are:
+
+- `sampler`: Sets the sampler wrapped by the library. Option values can be
+  `pmj`, `pmjbn`, `sobol`, `sobolbn`, `lattice` or `latticebn`. Default value
+  is `pmjbn`. The package build script exports the `Sampler` type, so your
+  build script can declare a matching option.
+- `shared`: Builds a shared library instead of the default static library,
+  for use from C and C++. Option values can be `true` or `false`. Default
+  value is `false`.
+
+A working example is in the [examples/zig](examples/zig) directory, and is
+continuously validated.
 
 ### Library build options
 
