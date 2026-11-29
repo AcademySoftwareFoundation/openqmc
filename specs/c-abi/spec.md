@@ -294,9 +294,9 @@ effort and out of scope here.
 Since then, the `malloc` has been removed: `stochasticPmjInit` takes a
 caller-provided scratch buffer, which the PMJ samplers hold in their cache.
 The cache grows by 512 KiB, used only during initialisation. The `memcpy`
-calls have also been replaced by plain copy loops, which compilers reduce to
-the same loads and stores, so the source no longer calls libc, except for
-`assert` in Debug builds.
+calls have also been replaced by plain copy loops, so the library no longer
+links libc, except for `assert` in Debug builds and on macOS, where every
+dynamic library must link `libSystem`.
 
 ## Build Integration
 
@@ -314,8 +314,9 @@ does not propagate `cxx_std_17`, so a C only downstream project can consume it
 without a C++ toolchain requirement. Both libraries are built with hidden
 symbol visibility, so the static library's symbols stay private to any binary
 that links it, and the shared library exports only the C ABI functions.
-The library links no default libraries except libc, so the C example fails to
-link on any other dependency.
+The library links nothing, except libc in Debug builds and on macOS, and
+compiles with `-fno-builtin`, `-fno-stack-protector`, `-fno-exceptions` and
+`-fno-rtti`, so the compiler adds no calls into libc or the C++ runtime.
 
 ## Testing
 

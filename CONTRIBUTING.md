@@ -116,9 +116,11 @@ Then follow the steps in [Testing](README.md#testing) to build the unit test bin
 
 ## C ABI
 
-The shared C ABI library should only depend on the C standard library (libc). The CI pipeline checks this, and you can run the same check locally:
+`liboqmc` doesn't link the C standard library (libc), or any other library. Debug builds are an exception, linking libc for `assert`, and so is macOS, where every dynamic library must link `libSystem`. The CI pipeline checks a Release build, and you can run the same check locally:
 
 ```bash
+cmake --preset base -D CMAKE_BUILD_TYPE=Release -D OPENQMC_BUILD_CABI=ON -D OPENQMC_CABI_SHARED_LIB=ON
+cmake --build --preset base
 ./scripts/check-cabi-deps.sh build/src/liboqmc.so
 ```
 

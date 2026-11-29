@@ -42,8 +42,17 @@ pub fn build(b: *std.Build) void {
         .file = b.path("src/oqmc_impl.cpp"),
         // Hide all symbols, so that they're private to any binary that links
         // the archive, such as a plugin, and separate copies can't bind to one
-        // another. Also set standard to be strictly C++17.
-        .flags = &.{ "-std=c++17", "-fvisibility=hidden" },
+        // another. Also set standard to be strictly C++17. Stop the compiler
+        // adding calls to libc, such as memcpy for copy loops or the stack
+        // protector, and to the C++ runtime.
+        .flags = &.{
+            "-std=c++17",
+            "-fvisibility=hidden",
+            "-fno-builtin",
+            "-fno-stack-protector",
+            "-fno-exceptions",
+            "-fno-rtti",
+        },
     });
     lib.installHeader(b.path("include/oqmc/oqmc_c.h"), "oqmc/oqmc_c.h");
     b.installArtifact(lib);
