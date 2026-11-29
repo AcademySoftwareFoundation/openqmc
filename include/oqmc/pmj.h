@@ -27,6 +27,7 @@ class PmjImpl
 	struct CacheType
 	{
 		std::uint32_t samples[State64Bit::maxIndexSize][4];
+		std::uint32_t scratch[State64Bit::maxIndexSize][2];
 	};
 
 	static constexpr std::size_t cacheSize = sizeof(CacheType);
@@ -57,7 +58,8 @@ inline void PmjImpl::initialiseCache(void* cache)
 
 	auto typedCache = static_cast<CacheType*>(cache);
 
-	stochasticPmjInit(State64Bit::maxIndexSize, typedCache->samples);
+	stochasticPmjInit(State64Bit::maxIndexSize, typedCache->samples,
+	                  typedCache->scratch);
 }
 
 inline PmjImpl::PmjImpl(State64Bit state, const CacheType* cache)

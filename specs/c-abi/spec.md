@@ -291,6 +291,10 @@ Removing the remaining libc use (`memcpy`, `assert`, and the `malloc` above),
 so the implementation could be compiled freestanding, is a possible future
 effort and out of scope here.
 
+Since then, the `malloc` has been removed: `stochasticPmjInit` takes a
+caller-provided scratch buffer, which the PMJ samplers hold in their cache.
+The cache grows by 512 KiB, used only during initialisation.
+
 ## Build Integration
 
 ```cmake

@@ -16,7 +16,7 @@ allowed_libraries='^(libc\.so\.6|/usr/lib/libSystem\.B\.dylib)$'
 
 # Symbols the library may import, ignoring the underscore prefix on macOS. The
 # aim is to reduce this to nothing.
-allowed_symbols='^_?(free|malloc|memcpy)$'
+allowed_symbols='^_?(memcpy)$'
 
 # Number of functions in the C ABI. Update when the API changes.
 export_count=12

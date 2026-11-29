@@ -910,7 +910,13 @@ struct Pmj
 		std::uint32_t (*samples)[4];
 		OQMC_ALLOCATE(&samples, oqmc::State64Bit::maxIndexSize);
 
-		oqmc::stochasticPmjInit(oqmc::State64Bit::maxIndexSize, samples);
+		std::uint32_t (*scratch)[2];
+		OQMC_ALLOCATE(&scratch, oqmc::State64Bit::maxIndexSize);
+
+		oqmc::stochasticPmjInit(oqmc::State64Bit::maxIndexSize, samples,
+		                        scratch);
+
+		OQMC_FREE(scratch);
 
 		return samples;
 	}
