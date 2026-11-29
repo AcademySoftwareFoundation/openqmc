@@ -54,7 +54,7 @@ class PmjImpl
 
 inline void PmjImpl::initialiseCache(void* cache)
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 
 	auto typedCache = static_cast<CacheType*>(cache);
 
@@ -65,13 +65,13 @@ inline void PmjImpl::initialiseCache(void* cache)
 inline PmjImpl::PmjImpl(State64Bit state, const CacheType* cache)
     : state(state), cache(cache)
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 }
 
 inline PmjImpl::PmjImpl(int x, int y, int frame, int index, const void* cache)
     : state(x, y, frame, index), cache(static_cast<const CacheType*>(cache))
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 
 	state = state.pixelDecorrelate();
 }

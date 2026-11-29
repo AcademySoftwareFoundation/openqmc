@@ -9,11 +9,11 @@
 
 #pragma once
 
+#include "debug.h"
 #include "gpu.h"
 #include "pcg.h"
 #include "permute.h"
 
-#include <cassert>
 #include <stdint.h>
 
 namespace oqmc
@@ -47,8 +47,8 @@ OQMC_HOST_DEVICE constexpr uint32_t rotate(uint32_t value, uint32_t distance)
 OQMC_HOST_DEVICE constexpr uint32_t latticeReversedIndex(uint32_t index,
                                                          int dimension)
 {
-	assert(dimension >= 0);
-	assert(dimension <= 3);
+	OQMC_ASSERT(dimension >= 0);
+	OQMC_ASSERT(dimension <= 3);
 
 	// Following Rank1 lattice numbers were taken from the orignal publication
 	// listed at the top of this file.

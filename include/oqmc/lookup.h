@@ -9,11 +9,11 @@
 
 #pragma once
 
+#include "debug.h"
 #include "gpu.h"
 #include "permute.h"
 #include "rotate.h"
 
-#include <cassert>
 #include <stdint.h>
 
 namespace oqmc

@@ -11,10 +11,10 @@
 
 #pragma once
 
+#include "debug.h"
 #include "lookup.h"
 #include "pcg.h"
 
-#include <cassert>
 #include <stdint.h>
 
 namespace oqmc
@@ -38,8 +38,8 @@ inline void stochasticPmjInit(int nsamples, uint32_t table[][4],
 	[[maybe_unused]] constexpr auto maxIndexSize =
 	    0x10000; // 2^16 index upper limit.
 
-	assert(nsamples >= 1);
-	assert(nsamples <= maxIndexSize);
+	OQMC_ASSERT(nsamples >= 1);
+	OQMC_ASSERT(nsamples <= maxIndexSize);
 
 	// clang-format off
 	constexpr uint16_t pmjXors[2][16] = {
@@ -83,7 +83,7 @@ inline void stochasticPmjInit(int nsamples, uint32_t table[][4],
 	};
 	// clang-format on
 
-	assert(scratch);
+	OQMC_ASSERT(scratch);
 
 	auto state = pcg::init();
 

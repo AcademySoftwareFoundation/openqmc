@@ -6,11 +6,11 @@
 
 #pragma once
 
+#include "debug.h"
 #include "encode.h"
 #include "gpu.h"
 #include "pcg.h"
 
-#include <cassert>
 #include <stdint.h>
 
 namespace oqmc
@@ -111,7 +111,7 @@ OQMC_HOST_DEVICE constexpr int computeIndexId(int index)
 
 inline State64Bit::State64Bit(int x, int y, int frame, int index)
 {
-	assert(index >= 0);
+	OQMC_ASSERT(index >= 0);
 
 	const auto indexKey = computeIndexKey(index);
 	const auto indexId = computeIndexId(index);
@@ -141,8 +141,8 @@ inline State64Bit State64Bit::newDomain(int key) const
 
 inline State64Bit State64Bit::newDomainSplit(int key, int size, int index) const
 {
-	assert(size > 0);
-	assert(index >= 0);
+	OQMC_ASSERT(size > 0);
+	OQMC_ASSERT(index >= 0);
 
 	const auto indexKey = computeIndexKey(sampleId * size + index);
 	const auto indexId = computeIndexId(sampleId * size + index);
@@ -155,7 +155,7 @@ inline State64Bit State64Bit::newDomainSplit(int key, int size, int index) const
 
 inline State64Bit State64Bit::newDomainDistrib(int key, int index) const
 {
-	assert(index >= 0);
+	OQMC_ASSERT(index >= 0);
 
 	const auto indexKey = computeIndexKey(index);
 	const auto indexId = computeIndexId(index);

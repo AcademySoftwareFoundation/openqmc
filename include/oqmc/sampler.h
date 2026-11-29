@@ -6,11 +6,11 @@
 
 #pragma once
 
+#include "debug.h"
 #include "float.h" // NOLINT: false positive
 #include "gpu.h"
 #include "range.h"
 
-#include <cassert>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -379,7 +379,7 @@ SamplerInterface<Impl>::SamplerInterface(int x, int y, int frame, int index,
                                          const void* cache)
     : impl(x, y, frame, index, cache)
 {
-	assert(index >= 0);
+	OQMC_ASSERT(index >= 0);
 }
 
 template <typename Impl>
@@ -392,8 +392,8 @@ template <typename Impl>
 SamplerInterface<Impl> SamplerInterface<Impl>::newDomainSplit(int key, int size,
                                                               int index) const
 {
-	assert(size > 0);
-	assert(index >= 0);
+	OQMC_ASSERT(size > 0);
+	OQMC_ASSERT(index >= 0);
 
 	return {impl.newDomainSplit(key, size, index)};
 }
@@ -402,7 +402,7 @@ template <typename Impl>
 SamplerInterface<Impl> SamplerInterface<Impl>::newDomainDistrib(int key,
                                                                 int index) const
 {
-	assert(index >= 0);
+	OQMC_ASSERT(index >= 0);
 
 	return {impl.newDomainDistrib(key, index)};
 }
@@ -411,7 +411,7 @@ template <typename Impl>
 SamplerInterface<Impl> SamplerInterface<Impl>::newDomainChain(int key,
                                                               int index) const
 {
-	assert(index >= 0);
+	OQMC_ASSERT(index >= 0);
 
 	return {impl.newDomain(key).newDomain(index)};
 }
@@ -431,7 +431,7 @@ template <int Size>
 void SamplerInterface<Impl>::drawSample(uint32_t range,
                                         uint32_t sample[Size]) const
 {
-	assert(range > 0);
+	OQMC_ASSERT(range > 0);
 
 	uint32_t integerSample[Size];
 	drawSample<Size>(integerSample);
@@ -469,7 +469,7 @@ template <typename Impl>
 template <int Size>
 void SamplerInterface<Impl>::drawRnd(uint32_t range, uint32_t rnd[Size]) const
 {
-	assert(range > 0);
+	OQMC_ASSERT(range > 0);
 
 	uint32_t integerRnd[Size];
 	drawRnd<Size>(integerRnd);

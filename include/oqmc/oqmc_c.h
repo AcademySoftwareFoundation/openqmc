@@ -304,7 +304,7 @@ OQMC_CABI void oqmc_sampler_draw_rnd_f(const oqmc_sampler* sampler, int size,
 #include "pmjbn.h"
 #endif
 
-#include <cassert>
+#include "debug.h"
 
 namespace
 {
@@ -371,7 +371,7 @@ oqmc_sampler store(const Sampler& sampler)
 template <typename T>
 void drawSample(const Sampler& sampler, int size, T* sample)
 {
-	assert(size >= 1 && size <= 4);
+	OQMC_ASSERT(size >= 1 && size <= 4);
 
 	switch(size)
 	{
@@ -395,7 +395,7 @@ void drawSample(const Sampler& sampler, int size, T* sample)
 template <typename T>
 void drawRnd(const Sampler& sampler, int size, T* rnd)
 {
-	assert(size >= 1 && size <= 4);
+	OQMC_ASSERT(size >= 1 && size <= 4);
 
 	switch(size)
 	{

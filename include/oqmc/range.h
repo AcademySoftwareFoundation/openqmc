@@ -7,9 +7,9 @@
 
 #pragma once
 
+#include "debug.h"
 #include "gpu.h"
 
-#include <cassert>
 #include <stdint.h>
 
 namespace oqmc
@@ -39,7 +39,7 @@ namespace oqmc
 /// @return Output value remapped within integer range.
 OQMC_HOST_DEVICE constexpr uint32_t uintToRange(uint32_t value, uint32_t range)
 {
-	assert(range > 0);
+	OQMC_ASSERT(range > 0);
 
 	// Modern compilers will optimise this down to a standard mult instruction,
 	// avoiding 64 bits, taking only the upper order bits in the EAX register.
@@ -62,7 +62,7 @@ OQMC_HOST_DEVICE constexpr uint32_t uintToRange(uint32_t value, uint32_t range)
 OQMC_HOST_DEVICE constexpr uint32_t uintToRange(uint32_t value, uint32_t begin,
                                                 uint32_t end)
 {
-	assert(begin < end);
+	OQMC_ASSERT(begin < end);
 
 	return uintToRange(value, end - begin) + begin;
 }

@@ -9,12 +9,12 @@
 
 #pragma once
 
+#include "debug.h"
 #include "gpu.h"
 #include "permute.h"
 #include "reverse.h"
 #include "rotate.h"
 
-#include <cassert>
 #include <stdint.h>
 
 namespace oqmc
@@ -33,8 +33,8 @@ namespace oqmc
 /// @return Bit reversed SZ sequence value.
 OQMC_HOST_DEVICE inline uint16_t szReversedBasis(uint16_t index, int dimension)
 {
-	assert(dimension >= 0);
-	assert(dimension <= 3);
+	OQMC_ASSERT(dimension >= 0);
+	OQMC_ASSERT(dimension <= 3);
 
 	// Each matrix factors into shift-mask-xor steps (Ahmed 2024, eq. 18).
 	// Steps emitted by the matrices cli tool in src/tools/cli/matrices.cpp.
@@ -86,8 +86,8 @@ OQMC_HOST_DEVICE inline uint16_t szReversedBasis(uint16_t index, int dimension)
 /// @return Bit reversed SZ sequence value.
 OQMC_HOST_DEVICE inline uint16_t szToReversed(uint16_t index, int dimension)
 {
-	assert(dimension >= 0);
-	assert(dimension <= 3);
+	OQMC_ASSERT(dimension >= 0);
+	OQMC_ASSERT(dimension <= 3);
 
 	// The szReversedBasis programs, conjugated with reversed masks and right
 	// shifts to consume the index directly.

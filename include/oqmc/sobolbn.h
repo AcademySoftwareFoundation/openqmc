@@ -7,13 +7,13 @@
 #pragma once
 
 #include "bntables.h"
+#include "debug.h"
 #include "gpu.h"
 #include "owen.h"
 #include "pcg.h"
 #include "sampler.h"
 #include "state.h"
 
-#include <cassert>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -57,7 +57,7 @@ class SobolBnImpl
 
 inline void SobolBnImpl::initialiseCache(void* cache)
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 
 	auto typedCache = static_cast<CacheType*>(cache);
 
@@ -71,14 +71,14 @@ inline void SobolBnImpl::initialiseCache(void* cache)
 inline SobolBnImpl::SobolBnImpl(State64Bit state, const CacheType* cache)
     : state(state), cache(cache)
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 }
 
 inline SobolBnImpl::SobolBnImpl(int x, int y, int frame, int index,
                                 const void* cache)
     : state(x, y, frame, index), cache(static_cast<const CacheType*>(cache))
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 }
 
 inline SobolBnImpl SobolBnImpl::newDomain(int key) const

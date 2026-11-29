@@ -7,6 +7,7 @@
 #pragma once
 
 #include "bntables.h"
+#include "debug.h"
 #include "gpu.h"
 #include "lookup.h"
 #include "pcg.h"
@@ -14,7 +15,6 @@
 #include "state.h"
 #include "stochastic.h"
 
-#include <cassert>
 #include <stddef.h>
 #include <stdint.h>
 
@@ -60,7 +60,7 @@ class PmjBnImpl
 
 inline void PmjBnImpl::initialiseCache(void* cache)
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 
 	auto typedCache = static_cast<CacheType*>(cache);
 
@@ -77,14 +77,14 @@ inline void PmjBnImpl::initialiseCache(void* cache)
 inline PmjBnImpl::PmjBnImpl(State64Bit state, const CacheType* cache)
     : state(state), cache(cache)
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 }
 
 inline PmjBnImpl::PmjBnImpl(int x, int y, int frame, int index,
                             const void* cache)
     : state(x, y, frame, index), cache(static_cast<const CacheType*>(cache))
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 }
 
 inline PmjBnImpl PmjBnImpl::newDomain(int key) const

@@ -14,9 +14,9 @@
 
 #pragma once
 
+#include "debug.h"
 #include "gpu.h"
 
-#include <cassert>
 #include <stdint.h>
 
 /// @defgroup rngs Rng API
