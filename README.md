@@ -54,8 +54,9 @@ Project features are:
 - Unit and statistical testing.
 - Modern [CMake](https://cmake.org/) based build system.
 - Header only C++ implementation.
+- Builds for freestanding WebAssembly (WASM).
+- No dependencies, not even the C or C++ standard library.
 - Language bindings via C ABI (C, Zig).
-- No dependencies beyond the C Standard Library.
 - Includes tools, docs and examples.
 
 The API lets you focus on writing graphics algorithms while getting bias-free
@@ -359,6 +360,9 @@ The package options are:
 - `shared`: Builds a shared library instead of the default static library,
   for use from C and C++. Option values can be `true` or `false`. Default
   value is `false`.
+
+The library needs no C or C++ library, so it also builds for freestanding
+targets, such as `zig build -Dtarget=wasm32-freestanding`.
 
 A working example is in the [examples/zig](examples/zig) directory, and is
 continuously validated.

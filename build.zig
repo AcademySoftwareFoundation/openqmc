@@ -23,15 +23,14 @@ pub fn build(b: *std.Build) void {
     ) orelse false;
 
     // Compile the C ABI library into a static archive, or a shared library.
-    // libc++ is needed only for headers such as <cstdint>, so nothing beyond
-    // libc is linked.
+    // It needs no C or C++ library, so it also builds for freestanding
+    // targets, such as wasm32-freestanding.
     const lib = b.addLibrary(.{
         .name = "oqmc",
         .linkage = if (shared) .dynamic else .static,
         .root_module = b.createModule(.{
             .target = target,
             .optimize = optimize,
-            .link_libcpp = true,
             .strip = optimize != .debug,
         }),
     });
@@ -58,12 +57,13 @@ pub fn build(b: *std.Build) void {
     b.installArtifact(lib);
 
     // Translate the C header into the Zig module "oqmc". Importing the module
-    // also links the library.
+    // also links the library, but not libc, which the library doesn't need.
     const translate_c = b.dependency("translate_c", .{});
     const t: Translator = .init(translate_c, .{
         .c_source_file = b.path("include/oqmc/oqmc_c.h"),
         .target = target,
         .optimize = optimize,
+        .link_libc = false,
     });
     t.linkLibrary(lib);
 

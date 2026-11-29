@@ -296,7 +296,10 @@ caller-provided scratch buffer, which the PMJ samplers hold in their cache.
 The cache grows by 512 KiB, used only during initialisation. The `memcpy`
 calls have also been replaced by plain copy loops, so the library no longer
 links libc, except for `assert` in Debug builds and on macOS, where every
-dynamic library must link `libSystem`.
+dynamic library must link `libSystem`. The library headers also now use the
+C headers `<stdint.h>` and `<stddef.h>`, which compilers provide everywhere,
+and `OQMC_ASSERT` in place of `assert`, so the library builds for freestanding
+targets such as `wasm32-freestanding`.
 
 ## Build Integration
 
