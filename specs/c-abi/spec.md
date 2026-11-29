@@ -315,7 +315,7 @@ link on any other dependency.
 Two test targets are needed under either option, because they check different
 things:
 
-- **`cmake/examples/cabi/main.c`** — the downstream C example, a separate C
+- **`examples/cmake/cabi/main.c`** — the downstream C example, a separate C
   only CMake project built by CI as C11 with strict warnings, and linked
   against the installed C ABI library and nothing else. This is the only test
   that proves the header is valid C and that the symbols link from C.

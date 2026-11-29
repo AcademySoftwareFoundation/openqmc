@@ -178,7 +178,7 @@ git clone git@github.com:AcademySoftwareFoundation/openqmc.git
 ## Adding to your project
 
 There are three methods for adding the library as an upstream dependency to
-another project. Examples of each are in the [cmake/examples](cmake/examples)
+another project. Examples of each are in the [examples/cmake](examples/cmake)
 directory. These are working examples and are continuously validated.
 
 ### Add library as a submodule

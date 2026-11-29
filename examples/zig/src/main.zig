@@ -4,7 +4,7 @@
 // Calls every function in the C ABI through the module translated from the C
 // header, with no hand written bindings. Built as a separate project, this
 // checks that OpenQMC works as a Zig package dependency. Mirrors the C example
-// in cmake/examples/cabi/main.c.
+// in examples/cmake/cabi/main.c.
 
 const std = @import("std");
 const oqmc = @import("oqmc");

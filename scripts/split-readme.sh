@@ -127,7 +127,7 @@ fix_source_links() {
             line=$(echo "$line" | sed -E "s|\]\((src/[^)]+)\)|](${github_base}/\1)|g")
             line=$(echo "$line" | sed -E "s|\]\((include/[^)]+)\)|](${github_base}/\1)|g")
             line=$(echo "$line" | sed -E "s|\]\((python/[^)]+)\)|](${github_base}/\1)|g")
-            line=$(echo "$line" | sed -E "s|\]\((cmake/[^)]+)\)|](${github_base}/\1)|g")
+            line=$(echo "$line" | sed -E "s|\]\((examples/[^)]+)\)|](${github_base}/\1)|g")
             line=$(echo "$line" | sed -E "s|\]\((doxygen/[^)]+)\)|](${github_base}/\1)|g")
             # Handle CHANGELOG.md and other markdown files at root
             line=$(echo "$line" | sed -E "s|\]\(CHANGELOG\.md\)|](${github_base}/CHANGELOG.md)|g")
