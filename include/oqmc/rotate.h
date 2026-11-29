@@ -9,7 +9,7 @@
 
 #include "gpu.h"
 
-#include <cstdint>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -23,8 +23,8 @@ namespace oqmc
 /// @param [in] value Initial integer of bits.
 /// @param [in] distance Distance to offset.
 /// @return Input value after bit rotation.
-OQMC_HOST_DEVICE constexpr std::uint32_t rotateBits(std::uint32_t value,
-                                                    std::uint32_t distance)
+OQMC_HOST_DEVICE constexpr uint32_t rotateBits(uint32_t value,
+                                               uint32_t distance)
 {
 	return value >> (+distance & 31) | value << (-distance & 31);
 }
@@ -38,8 +38,7 @@ OQMC_HOST_DEVICE constexpr std::uint32_t rotateBits(std::uint32_t value,
 /// @param [in] value Initial integer of bits.
 /// @param [in] distance Distance to offset.
 /// @return Input value after byte rotation.
-OQMC_HOST_DEVICE constexpr std::uint32_t rotateBytes(std::uint32_t value,
-                                                     int distance)
+OQMC_HOST_DEVICE constexpr uint32_t rotateBytes(uint32_t value, int distance)
 {
 	return rotateBits(value, distance * 8);
 }

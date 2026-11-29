@@ -14,7 +14,7 @@
 #include "gpu.h"
 #include "reverse.h"
 
-#include <cstdint>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -30,8 +30,8 @@ namespace oqmc
 /// @param [in] value Integer value to permute.
 /// @param [in] seed Seed value to randomise the permutation.
 /// @return Permuted output value.
-OQMC_HOST_DEVICE constexpr std::uint32_t
-laineKarrasPermutation(std::uint32_t value, std::uint32_t seed)
+OQMC_HOST_DEVICE constexpr uint32_t laineKarrasPermutation(uint32_t value,
+                                                           uint32_t seed)
 {
 	value ^= value * 0x3d20adea;
 	value += seed;
@@ -51,8 +51,8 @@ laineKarrasPermutation(std::uint32_t value, std::uint32_t seed)
 /// @param [in] value Integer value to reverse and permute.
 /// @param [in] seed Seed value to randomise the permutation.
 /// @return Reversed and permuted output value.
-OQMC_HOST_DEVICE constexpr std::uint32_t reverseAndShuffle(std::uint32_t value,
-                                                           std::uint32_t seed)
+OQMC_HOST_DEVICE constexpr uint32_t reverseAndShuffle(uint32_t value,
+                                                      uint32_t seed)
 {
 	value = reverseBits32(value);
 	value = laineKarrasPermutation(value, seed);
@@ -70,8 +70,7 @@ OQMC_HOST_DEVICE constexpr std::uint32_t reverseAndShuffle(std::uint32_t value,
 /// @param [in] value Integer value to be scrambled.
 /// @param [in] seed Seed value to randomise the scramble.
 /// @return Scrambled output value.
-OQMC_HOST_DEVICE constexpr std::uint32_t shuffle(std::uint32_t value,
-                                                 std::uint32_t seed)
+OQMC_HOST_DEVICE constexpr uint32_t shuffle(uint32_t value, uint32_t seed)
 {
 	value = reverseAndShuffle(value, seed);
 	value = reverseBits32(value);

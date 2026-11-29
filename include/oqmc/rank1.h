@@ -14,7 +14,7 @@
 #include "permute.h"
 
 #include <cassert>
-#include <cstdint>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -30,8 +30,7 @@ namespace oqmc
 /// @param [in] value Integer value to offset.
 /// @param [in] distance Distance to offset value.
 /// @return Rotated integer value.
-OQMC_HOST_DEVICE constexpr std::uint32_t rotate(std::uint32_t value,
-                                                std::uint32_t distance)
+OQMC_HOST_DEVICE constexpr uint32_t rotate(uint32_t value, uint32_t distance)
 {
 	return value + distance;
 }
@@ -45,8 +44,8 @@ OQMC_HOST_DEVICE constexpr std::uint32_t rotate(std::uint32_t value,
 /// @param [in] index Bit reversed index of element.
 /// @param [in] dimension Dimension of rank 1 lattice.
 /// @return Rank 1 lattice value.
-OQMC_HOST_DEVICE constexpr std::uint32_t
-latticeReversedIndex(std::uint32_t index, int dimension)
+OQMC_HOST_DEVICE constexpr uint32_t latticeReversedIndex(uint32_t index,
+                                                         int dimension)
 {
 	assert(dimension >= 0);
 	assert(dimension <= 3);
@@ -78,9 +77,9 @@ latticeReversedIndex(std::uint32_t index, int dimension)
 /// @param [in] patternId Seed to randomise the lattice.
 /// @param [out] sample Randomised lattice value.
 template <int Depth>
-OQMC_HOST_DEVICE constexpr void
-shuffledRotatedLattice(std::uint32_t index, std::uint32_t patternId,
-                       std::uint32_t sample[Depth])
+OQMC_HOST_DEVICE constexpr void shuffledRotatedLattice(uint32_t index,
+                                                       uint32_t patternId,
+                                                       uint32_t sample[Depth])
 {
 	static_assert(Depth >= 1, "Pattern depth is greater or equal to one.");
 	static_assert(Depth <= 4, "Pattern depth is less or equal to four.");

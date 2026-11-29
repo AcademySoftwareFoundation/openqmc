@@ -14,8 +14,8 @@
 #include "state.h"
 
 #include <cassert>
-#include <cstddef>
-#include <cstdint>
+#include <stddef.h>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -28,11 +28,11 @@ class SobolBnImpl
 
 	struct CacheType
 	{
-		std::uint32_t keyTable[bntables::size];
-		std::uint32_t rankTable[bntables::size];
+		uint32_t keyTable[bntables::size];
+		uint32_t rankTable[bntables::size];
 	};
 
-	static constexpr std::size_t cacheSize = sizeof(CacheType);
+	static constexpr size_t cacheSize = sizeof(CacheType);
 	static void initialiseCache(void* cache);
 
 	/*AUTO_DEFINED*/ SobolBnImpl() = default;
@@ -46,10 +46,10 @@ class SobolBnImpl
 	OQMC_HOST_DEVICE SobolBnImpl newDomainDistrib(int key, int index) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawSample(std::uint32_t sample[Size]) const;
+	OQMC_HOST_DEVICE void drawSample(uint32_t sample[Size]) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawRnd(std::uint32_t rnd[Size]) const;
+	OQMC_HOST_DEVICE void drawRnd(uint32_t rnd[Size]) const;
 
 	State64Bit state;
 	const CacheType* cache;
@@ -98,7 +98,7 @@ inline SobolBnImpl SobolBnImpl::newDomainDistrib(int key, int index) const
 }
 
 template <int Size>
-void SobolBnImpl::drawSample(std::uint32_t sample[Size]) const
+void SobolBnImpl::drawSample(uint32_t sample[Size]) const
 {
 	constexpr auto xBits = State64Bit::spatialEncodeBitSizeX;
 	constexpr auto yBits = State64Bit::spatialEncodeBitSizeY;
@@ -117,7 +117,7 @@ void SobolBnImpl::drawSample(std::uint32_t sample[Size]) const
 }
 
 template <int Size>
-void SobolBnImpl::drawRnd(std::uint32_t rnd[Size]) const
+void SobolBnImpl::drawRnd(uint32_t rnd[Size]) const
 {
 	state.newDomain(state.pixelId).drawRnd<Size>(rnd);
 }

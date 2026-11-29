@@ -305,8 +305,6 @@ OQMC_CABI void oqmc_sampler_draw_rnd_f(const oqmc_sampler* sampler, int size,
 #endif
 
 #include <cassert>
-#include <cstddef>
-#include <cstdint>
 
 namespace
 {
@@ -343,12 +341,12 @@ static_assert(alignof(Sampler) <= alignof(oqmc_sampler),
 // Copy the object representation byte by byte in place of memcpy, so that the
 // library doesn't depend on libc. The samplers are trivially copyable, so the
 // copy is valid, and compilers reduce the loop to plain loads and stores.
-void copyBytes(void* dest, const void* src, std::size_t count)
+void copyBytes(void* dest, const void* src, size_t count)
 {
 	const auto d = static_cast<unsigned char*>(dest);
 	const auto s = static_cast<const unsigned char*>(src);
 
-	for(std::size_t i = 0; i < count; ++i)
+	for(size_t i = 0; i < count; ++i)
 	{
 		d[i] = s[i];
 	}

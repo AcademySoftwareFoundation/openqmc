@@ -15,7 +15,7 @@
 #include "rotate.h"
 
 #include <cassert>
-#include <cstdint>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -31,8 +31,7 @@ namespace oqmc
 /// @param [in] index Bit reversed index of element.
 /// @param [in] dimension Dimension of sequence.
 /// @return Bit reversed SZ sequence value.
-OQMC_HOST_DEVICE inline std::uint16_t szReversedBasis(std::uint16_t index,
-                                                      int dimension)
+OQMC_HOST_DEVICE inline uint16_t szReversedBasis(uint16_t index, int dimension)
 {
 	assert(dimension >= 0);
 	assert(dimension <= 3);
@@ -42,32 +41,32 @@ OQMC_HOST_DEVICE inline std::uint16_t szReversedBasis(std::uint16_t index,
 	switch(dimension)
 	{
 	case 1:
-		index ^= static_cast<std::uint16_t>((index & 0x00ff) << 8);
-		index ^= static_cast<std::uint16_t>((index & 0x0f0f) << 4);
-		index ^= static_cast<std::uint16_t>((index & 0x3333) << 2);
-		index ^= static_cast<std::uint16_t>((index & 0x5555) << 1);
+		index ^= static_cast<uint16_t>((index & 0x00ff) << 8);
+		index ^= static_cast<uint16_t>((index & 0x0f0f) << 4);
+		index ^= static_cast<uint16_t>((index & 0x3333) << 2);
+		index ^= static_cast<uint16_t>((index & 0x5555) << 1);
 		break;
 	case 2:
-		index ^= static_cast<std::uint16_t>((index & 0x0055) << 9);
-		index ^= static_cast<std::uint16_t>((index & 0x0055) << 8);
-		index ^= static_cast<std::uint16_t>((index & 0x00aa) << 7);
-		index ^= static_cast<std::uint16_t>((index & 0x0202) << 6);
-		index ^= static_cast<std::uint16_t>((index & 0x0505) << 5);
-		index ^= static_cast<std::uint16_t>((index & 0x0a0a) << 4);
-		index ^= static_cast<std::uint16_t>((index & 0x1b1b) << 3);
-		index ^= static_cast<std::uint16_t>((index & 0x3333) << 2);
-		index ^= static_cast<std::uint16_t>((index & 0x7777) << 1);
+		index ^= static_cast<uint16_t>((index & 0x0055) << 9);
+		index ^= static_cast<uint16_t>((index & 0x0055) << 8);
+		index ^= static_cast<uint16_t>((index & 0x00aa) << 7);
+		index ^= static_cast<uint16_t>((index & 0x0202) << 6);
+		index ^= static_cast<uint16_t>((index & 0x0505) << 5);
+		index ^= static_cast<uint16_t>((index & 0x0a0a) << 4);
+		index ^= static_cast<uint16_t>((index & 0x1b1b) << 3);
+		index ^= static_cast<uint16_t>((index & 0x3333) << 2);
+		index ^= static_cast<uint16_t>((index & 0x7777) << 1);
 		break;
 	case 3:
-		index ^= static_cast<std::uint16_t>((index & 0x0055) << 9);
-		index ^= static_cast<std::uint16_t>((index & 0x00aa) << 8);
-		index ^= static_cast<std::uint16_t>((index & 0x00aa) << 7);
-		index ^= static_cast<std::uint16_t>((index & 0x0202) << 6);
-		index ^= static_cast<std::uint16_t>((index & 0x0505) << 5);
-		index ^= static_cast<std::uint16_t>((index & 0x0505) << 4);
-		index ^= static_cast<std::uint16_t>((index & 0x1b1b) << 3);
-		index ^= static_cast<std::uint16_t>((index & 0x2222) << 2);
-		index ^= static_cast<std::uint16_t>((index & 0x2222) << 1);
+		index ^= static_cast<uint16_t>((index & 0x0055) << 9);
+		index ^= static_cast<uint16_t>((index & 0x00aa) << 8);
+		index ^= static_cast<uint16_t>((index & 0x00aa) << 7);
+		index ^= static_cast<uint16_t>((index & 0x0202) << 6);
+		index ^= static_cast<uint16_t>((index & 0x0505) << 5);
+		index ^= static_cast<uint16_t>((index & 0x0505) << 4);
+		index ^= static_cast<uint16_t>((index & 0x1b1b) << 3);
+		index ^= static_cast<uint16_t>((index & 0x2222) << 2);
+		index ^= static_cast<uint16_t>((index & 0x2222) << 1);
 		break;
 	default:
 		break;
@@ -85,8 +84,7 @@ OQMC_HOST_DEVICE inline std::uint16_t szReversedBasis(std::uint16_t index,
 /// @param [in] index Index of element.
 /// @param [in] dimension Dimension of sequence.
 /// @return Bit reversed SZ sequence value.
-OQMC_HOST_DEVICE inline std::uint16_t szToReversed(std::uint16_t index,
-                                                   int dimension)
+OQMC_HOST_DEVICE inline uint16_t szToReversed(uint16_t index, int dimension)
 {
 	assert(dimension >= 0);
 	assert(dimension <= 3);
@@ -96,32 +94,32 @@ OQMC_HOST_DEVICE inline std::uint16_t szToReversed(std::uint16_t index,
 	switch(dimension)
 	{
 	case 1:
-		index ^= static_cast<std::uint16_t>((index & 0xff00) >> 8);
-		index ^= static_cast<std::uint16_t>((index & 0xf0f0) >> 4);
-		index ^= static_cast<std::uint16_t>((index & 0xcccc) >> 2);
-		index ^= static_cast<std::uint16_t>((index & 0xaaaa) >> 1);
+		index ^= static_cast<uint16_t>((index & 0xff00) >> 8);
+		index ^= static_cast<uint16_t>((index & 0xf0f0) >> 4);
+		index ^= static_cast<uint16_t>((index & 0xcccc) >> 2);
+		index ^= static_cast<uint16_t>((index & 0xaaaa) >> 1);
 		break;
 	case 2:
-		index ^= static_cast<std::uint16_t>((index & 0xaa00) >> 9);
-		index ^= static_cast<std::uint16_t>((index & 0xaa00) >> 8);
-		index ^= static_cast<std::uint16_t>((index & 0x5500) >> 7);
-		index ^= static_cast<std::uint16_t>((index & 0x4040) >> 6);
-		index ^= static_cast<std::uint16_t>((index & 0xa0a0) >> 5);
-		index ^= static_cast<std::uint16_t>((index & 0x5050) >> 4);
-		index ^= static_cast<std::uint16_t>((index & 0xd8d8) >> 3);
-		index ^= static_cast<std::uint16_t>((index & 0xcccc) >> 2);
-		index ^= static_cast<std::uint16_t>((index & 0xeeee) >> 1);
+		index ^= static_cast<uint16_t>((index & 0xaa00) >> 9);
+		index ^= static_cast<uint16_t>((index & 0xaa00) >> 8);
+		index ^= static_cast<uint16_t>((index & 0x5500) >> 7);
+		index ^= static_cast<uint16_t>((index & 0x4040) >> 6);
+		index ^= static_cast<uint16_t>((index & 0xa0a0) >> 5);
+		index ^= static_cast<uint16_t>((index & 0x5050) >> 4);
+		index ^= static_cast<uint16_t>((index & 0xd8d8) >> 3);
+		index ^= static_cast<uint16_t>((index & 0xcccc) >> 2);
+		index ^= static_cast<uint16_t>((index & 0xeeee) >> 1);
 		break;
 	case 3:
-		index ^= static_cast<std::uint16_t>((index & 0xaa00) >> 9);
-		index ^= static_cast<std::uint16_t>((index & 0x5500) >> 8);
-		index ^= static_cast<std::uint16_t>((index & 0x5500) >> 7);
-		index ^= static_cast<std::uint16_t>((index & 0x4040) >> 6);
-		index ^= static_cast<std::uint16_t>((index & 0xa0a0) >> 5);
-		index ^= static_cast<std::uint16_t>((index & 0xa0a0) >> 4);
-		index ^= static_cast<std::uint16_t>((index & 0xd8d8) >> 3);
-		index ^= static_cast<std::uint16_t>((index & 0x4444) >> 2);
-		index ^= static_cast<std::uint16_t>((index & 0x4444) >> 1);
+		index ^= static_cast<uint16_t>((index & 0xaa00) >> 9);
+		index ^= static_cast<uint16_t>((index & 0x5500) >> 8);
+		index ^= static_cast<uint16_t>((index & 0x5500) >> 7);
+		index ^= static_cast<uint16_t>((index & 0x4040) >> 6);
+		index ^= static_cast<uint16_t>((index & 0xa0a0) >> 5);
+		index ^= static_cast<uint16_t>((index & 0xa0a0) >> 4);
+		index ^= static_cast<uint16_t>((index & 0xd8d8) >> 3);
+		index ^= static_cast<uint16_t>((index & 0x4444) >> 2);
+		index ^= static_cast<uint16_t>((index & 0x4444) >> 1);
 		break;
 	default:
 		break;
@@ -140,8 +138,8 @@ OQMC_HOST_DEVICE inline std::uint16_t szToReversed(std::uint16_t index,
 /// @param [in] value Input integer value.
 /// @param [in] seed Seed to change the permutation.
 /// @return Permuted, reversed value.
-OQMC_HOST_DEVICE constexpr std::uint32_t scrambleAndReverse(std::uint32_t value,
-                                                            std::uint32_t seed)
+OQMC_HOST_DEVICE constexpr uint32_t scrambleAndReverse(uint32_t value,
+                                                       uint32_t seed)
 {
 	value = laineKarrasPermutation(value, seed);
 	value = reverseBits32(value);
@@ -161,9 +159,8 @@ OQMC_HOST_DEVICE constexpr std::uint32_t scrambleAndReverse(std::uint32_t value,
 /// @param [in] seed Seed to randomise the sequence.
 /// @param [out] sample Randomised sequence value.
 template <int Depth>
-OQMC_HOST_DEVICE inline void shuffledScrambledSobol(std::uint32_t index,
-                                                    std::uint32_t seed,
-                                                    std::uint32_t sample[Depth])
+OQMC_HOST_DEVICE inline void
+shuffledScrambledSobol(uint32_t index, uint32_t seed, uint32_t sample[Depth])
 {
 	static_assert(Depth >= 1, "Pattern depth is greater or equal to one.");
 	static_assert(Depth <= 4, "Pattern depth is less or equal to four.");
@@ -184,7 +181,7 @@ OQMC_HOST_DEVICE inline void shuffledScrambledSobol(std::uint32_t index,
 	// evaluate dimension 3 from dimension 2 (Ahmed et al. 2025, eq. 13).
 	const auto natural = reverseBits16(index >> 16);
 
-	std::uint16_t value[4];
+	uint16_t value[4];
 	for(int i = 0; i < Depth; ++i)
 	{
 		value[i] =

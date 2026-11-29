@@ -15,7 +15,7 @@
 #include "pcg.h"
 
 #include <cassert>
-#include <cstdint>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -32,8 +32,8 @@ namespace oqmc
 /// @param [out] table Output array of 4 dimensional samples.
 /// @param [out] scratch Working array of 2 dimensional samples. Contents on
 /// return are unspecified.
-inline void stochasticPmjInit(int nsamples, std::uint32_t table[][4],
-                              std::uint32_t scratch[][2])
+inline void stochasticPmjInit(int nsamples, uint32_t table[][4],
+                              uint32_t scratch[][2])
 {
 	[[maybe_unused]] constexpr auto maxIndexSize =
 	    0x10000; // 2^16 index upper limit.
@@ -42,7 +42,7 @@ inline void stochasticPmjInit(int nsamples, std::uint32_t table[][4],
 	assert(nsamples <= maxIndexSize);
 
 	// clang-format off
-	constexpr std::uint16_t pmjXors[2][16] = {
+	constexpr uint16_t pmjXors[2][16] = {
 		{
 		0b0000000000000000,
 		0b0000000000000000,

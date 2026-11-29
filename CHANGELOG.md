@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Sped up scalar paths of `oqmc::sobolReversedIndex` using the construction method from Ahmed 2024.
 - Changed `oqmc::stochasticPmjInit` to take a caller-provided scratch buffer in place of allocating one, so the library needs no heap allocation. The cache of `oqmc::PmjSampler` and `oqmc::PmjBnSampler` grows by 512 KiB to hold it. Also replaced `std::memcpy` with plain copy loops, and built `liboqmc` with flags that stop the compiler adding calls of its own, so release builds of `liboqmc` no longer link the C standard library, except on macOS where every dynamic library links `libSystem`.
 - The format and lint scripts now also check C source files.
+- The library headers now include the C headers `<stdint.h>` and `<stddef.h>` in place of `<cstdint>` and `<cstddef>`, as compilers provide them even on freestanding targets. The types are unchanged, but code that relied on the library headers for `std::uint32_t`, `std::uint16_t`, `std::uint64_t` or `std::size_t` now needs to include `<cstdint>` or `<cstddef>` itself.
 - Replaced the classic Sobol direction matrices behind `oqmc::SobolSampler` and `oqmc::SobolBnSampler` with the SZ sequence construction from Ahmed et al. 2025. Dimensions 0 and 1 are unchanged and the blue noise tables still apply, but dimensions 2 and 3 produce different values. `oqmc::sobolReversedIndex` becomes `oqmc::szReversedBasis`, joined by `oqmc::szToReversed` which takes the index in its natural bit order.
 
 ### Deprecated

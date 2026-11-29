@@ -12,8 +12,8 @@
 #include "state.h"
 #include "stochastic.h"
 
-#include <cstddef>
-#include <cstdint>
+#include <stddef.h>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -26,11 +26,11 @@ class PmjImpl
 
 	struct CacheType
 	{
-		std::uint32_t samples[State64Bit::maxIndexSize][4];
-		std::uint32_t scratch[State64Bit::maxIndexSize][2];
+		uint32_t samples[State64Bit::maxIndexSize][4];
+		uint32_t scratch[State64Bit::maxIndexSize][2];
 	};
 
-	static constexpr std::size_t cacheSize = sizeof(CacheType);
+	static constexpr size_t cacheSize = sizeof(CacheType);
 	static void initialiseCache(void* cache);
 
 	/*AUTO_DEFINED*/ PmjImpl() = default;
@@ -43,10 +43,10 @@ class PmjImpl
 	OQMC_HOST_DEVICE PmjImpl newDomainDistrib(int key, int index) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawSample(std::uint32_t sample[Size]) const;
+	OQMC_HOST_DEVICE void drawSample(uint32_t sample[Size]) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawRnd(std::uint32_t rnd[Size]) const;
+	OQMC_HOST_DEVICE void drawRnd(uint32_t rnd[Size]) const;
 
 	State64Bit state;
 	const CacheType* cache;
@@ -92,14 +92,14 @@ inline PmjImpl PmjImpl::newDomainDistrib(int key, int index) const
 }
 
 template <int Size>
-void PmjImpl::drawSample(std::uint32_t sample[Size]) const
+void PmjImpl::drawSample(uint32_t sample[Size]) const
 {
 	shuffledScrambledLookup<4, Size>(
 	    state.sampleId, pcg::output(state.patternId), cache->samples, sample);
 }
 
 template <int Size>
-void PmjImpl::drawRnd(std::uint32_t rnd[Size]) const
+void PmjImpl::drawRnd(uint32_t rnd[Size]) const
 {
 	state.drawRnd<Size>(rnd);
 }

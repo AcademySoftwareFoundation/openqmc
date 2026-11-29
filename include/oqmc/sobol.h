@@ -11,8 +11,8 @@
 #include "sampler.h"
 #include "state.h"
 
-#include <cstddef>
-#include <cstdint>
+#include <stddef.h>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -23,7 +23,7 @@ class SobolImpl
 	// See SamplerInterface for public API documentation.
 	friend SamplerInterface<SobolImpl>;
 
-	static constexpr std::size_t cacheSize = 0;
+	static constexpr size_t cacheSize = 0;
 	static void initialiseCache(void* cache);
 
 	/*AUTO_DEFINED*/ SobolImpl() = default;
@@ -37,10 +37,10 @@ class SobolImpl
 	OQMC_HOST_DEVICE SobolImpl newDomainDistrib(int key, int index) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawSample(std::uint32_t sample[Size]) const;
+	OQMC_HOST_DEVICE void drawSample(uint32_t sample[Size]) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawRnd(std::uint32_t rnd[Size]) const;
+	OQMC_HOST_DEVICE void drawRnd(uint32_t rnd[Size]) const;
 
 	State64Bit state;
 };
@@ -76,14 +76,14 @@ inline SobolImpl SobolImpl::newDomainDistrib(int key, int index) const
 }
 
 template <int Size>
-void SobolImpl::drawSample(std::uint32_t sample[Size]) const
+void SobolImpl::drawSample(uint32_t sample[Size]) const
 {
 	shuffledScrambledSobol<Size>(state.sampleId, pcg::output(state.patternId),
 	                             sample);
 }
 
 template <int Size>
-void SobolImpl::drawRnd(std::uint32_t rnd[Size]) const
+void SobolImpl::drawRnd(uint32_t rnd[Size]) const
 {
 	state.drawRnd<Size>(rnd);
 }

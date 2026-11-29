@@ -15,7 +15,7 @@
 #include "encode.h"
 #include "gpu.h"
 
-#include <cstdint>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -29,8 +29,8 @@ namespace bntables
 /// then be used to randomise a sequence.
 struct TableReturnValue
 {
-	std::uint32_t key;  ///< key value to randomise.
-	std::uint32_t rank; ///< rank value to shuffle.
+	uint32_t key;  ///< key value to randomise.
+	uint32_t rank; ///< rank value to shuffle.
 };
 
 /// Lookup value pair from table.
@@ -49,8 +49,8 @@ struct TableReturnValue
 /// @return Key and rank pair from lookup.
 template <int XBits, int YBits, int ZBits>
 OQMC_HOST_DEVICE constexpr TableReturnValue
-tableValue(std::uint16_t pixel, std::uint16_t shift,
-           const std::uint32_t keyTable[], const std::uint32_t rankTable[])
+tableValue(uint16_t pixel, uint16_t shift, const uint32_t keyTable[],
+           const uint32_t rankTable[])
 {
 	const auto pixelOffset = decodeBits16<XBits, YBits, ZBits>(pixel);
 	const auto shiftOffset = decodeBits16<XBits, YBits, ZBits>(shift);
@@ -80,12 +80,12 @@ namespace pmj
 {
 
 /// Optimised blue noise key table for pmj.
-inline constexpr std::uint32_t keyTable[] = {
+inline constexpr uint32_t keyTable[] = {
 #include "data/pmj/keys.txt"
 };
 
 /// Optimised blue noise rank table for pmj.
-inline constexpr std::uint32_t rankTable[] = {
+inline constexpr uint32_t rankTable[] = {
 #include "data/pmj/ranks.txt"
 };
 
@@ -95,12 +95,12 @@ namespace sobol
 {
 
 /// Optimised blue noise key table for sobol.
-inline constexpr std::uint32_t keyTable[] = {
+inline constexpr uint32_t keyTable[] = {
 #include "data/sobol/keys.txt"
 };
 
 /// Optimised blue noise rank table for sobol.
-inline constexpr std::uint32_t rankTable[] = {
+inline constexpr uint32_t rankTable[] = {
 #include "data/sobol/ranks.txt"
 };
 
@@ -110,12 +110,12 @@ namespace lattice
 {
 
 /// Optimised blue noise key table for lattice.
-inline constexpr std::uint32_t keyTable[] = {
+inline constexpr uint32_t keyTable[] = {
 #include "data/lattice/keys.txt"
 };
 
 /// Optimised blue noise rank table for lattice.
-inline constexpr std::uint32_t rankTable[] = {
+inline constexpr uint32_t rankTable[] = {
 #include "data/lattice/ranks.txt"
 };
 

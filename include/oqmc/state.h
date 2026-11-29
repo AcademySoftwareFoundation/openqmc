@@ -11,7 +11,7 @@
 #include "pcg.h"
 
 #include <cassert>
-#include <cstdint>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -74,11 +74,11 @@ struct State64Bit
 
 	/// @copydoc oqmc::SamplerInterface::drawRnd()
 	template <int Size>
-	OQMC_HOST_DEVICE void drawRnd(std::uint32_t rnd[Size]) const;
+	OQMC_HOST_DEVICE void drawRnd(uint32_t rnd[Size]) const;
 
-	std::uint32_t patternId; ///< Identifier for domain pattern.
-	std::uint16_t sampleId;  ///< Identifier for sample index.
-	std::uint16_t pixelId;   ///< Identifier for pixel position.
+	uint32_t patternId; ///< Identifier for domain pattern.
+	uint16_t sampleId;  ///< Identifier for sample index.
+	uint16_t pixelId;   ///< Identifier for pixel position.
 };
 
 /// Compute 16-bit key from index.
@@ -167,7 +167,7 @@ inline State64Bit State64Bit::newDomainDistrib(int key, int index) const
 }
 
 template <int Size>
-void State64Bit::drawRnd(std::uint32_t rnd[Size]) const
+void State64Bit::drawRnd(uint32_t rnd[Size]) const
 {
 	static_assert(Size >= 0, "Draw size greater or equal to zero.");
 

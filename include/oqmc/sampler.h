@@ -11,8 +11,8 @@
 #include "range.h"
 
 #include <cassert>
-#include <cstddef>
-#include <cstdint>
+#include <stddef.h>
+#include <stdint.h>
 
 /// @defgroup samplers Sampler API
 /// Higher level sampler API and sampler types.
@@ -126,7 +126,7 @@ class SamplerInterface
 	/// required size in bytes of that allocation. The allocation itself is
 	/// performed and owned by the caller. Responsibility for the de-allocation
 	/// is also that of the caller.
-	static constexpr std::size_t cacheSize = Impl::cacheSize;
+	static constexpr size_t cacheSize = Impl::cacheSize;
 
 	/// Initialise the cache allocation.
 	///
@@ -296,7 +296,7 @@ class SamplerInterface
 	/// @tparam Size Number of dimensions to draw. Must be within [1, 4].
 	/// @param [out] sample Output array to store sample values.
 	template <int Size>
-	OQMC_HOST_DEVICE void drawSample(std::uint32_t sample[Size]) const;
+	OQMC_HOST_DEVICE void drawSample(uint32_t sample[Size]) const;
 
 	/// Draw ranged integer sample values from domain.
 	///
@@ -308,8 +308,8 @@ class SamplerInterface
 	/// @param [in] range Exclusive end of range. Greater than zero.
 	/// @param [out] sample Output array to store sample values.
 	template <int Size>
-	OQMC_HOST_DEVICE void drawSample(std::uint32_t range,
-	                                 std::uint32_t sample[Size]) const;
+	OQMC_HOST_DEVICE void drawSample(uint32_t range,
+	                                 uint32_t sample[Size]) const;
 
 	/// Draw floating point sample values from domain.
 	///
@@ -337,7 +337,7 @@ class SamplerInterface
 	/// @tparam Size Number of dimensions to draw. Must be within [1, 4].
 	/// @param [out] rnd Output array to store rnd values.
 	template <int Size>
-	OQMC_HOST_DEVICE void drawRnd(std::uint32_t rnd[Size]) const;
+	OQMC_HOST_DEVICE void drawRnd(uint32_t rnd[Size]) const;
 
 	/// Draw ranged integer pseudo random values from domain.
 	///
@@ -349,8 +349,7 @@ class SamplerInterface
 	/// @param [in] range Exclusive end of range. Greater than zero.
 	/// @param [out] rnd Output array to store rnd values.
 	template <int Size>
-	OQMC_HOST_DEVICE void drawRnd(std::uint32_t range,
-	                              std::uint32_t rnd[Size]) const;
+	OQMC_HOST_DEVICE void drawRnd(uint32_t range, uint32_t rnd[Size]) const;
 
 	/// Draw floating point pseudo random values from domain.
 	///
@@ -419,7 +418,7 @@ SamplerInterface<Impl> SamplerInterface<Impl>::newDomainChain(int key,
 
 template <typename Impl>
 template <int Size>
-void SamplerInterface<Impl>::drawSample(std::uint32_t sample[Size]) const
+void SamplerInterface<Impl>::drawSample(uint32_t sample[Size]) const
 {
 	static_assert(Size >= 0, "Draw size greater or equal to zero.");
 	static_assert(Size <= maxDrawValue, "Draw size less or equal to max.");
@@ -429,12 +428,12 @@ void SamplerInterface<Impl>::drawSample(std::uint32_t sample[Size]) const
 
 template <typename Impl>
 template <int Size>
-void SamplerInterface<Impl>::drawSample(std::uint32_t range,
-                                        std::uint32_t sample[Size]) const
+void SamplerInterface<Impl>::drawSample(uint32_t range,
+                                        uint32_t sample[Size]) const
 {
 	assert(range > 0);
 
-	std::uint32_t integerSample[Size];
+	uint32_t integerSample[Size];
 	drawSample<Size>(integerSample);
 
 	for(int i = 0; i < Size; ++i)
@@ -447,7 +446,7 @@ template <typename Impl>
 template <int Size>
 void SamplerInterface<Impl>::drawSample(float sample[Size]) const
 {
-	std::uint32_t integerSample[Size];
+	uint32_t integerSample[Size];
 	drawSample<Size>(integerSample);
 
 	for(int i = 0; i < Size; ++i)
@@ -458,7 +457,7 @@ void SamplerInterface<Impl>::drawSample(float sample[Size]) const
 
 template <typename Impl>
 template <int Size>
-void SamplerInterface<Impl>::drawRnd(std::uint32_t rnd[Size]) const
+void SamplerInterface<Impl>::drawRnd(uint32_t rnd[Size]) const
 {
 	static_assert(Size >= 0, "Draw size greater or equal to zero.");
 	static_assert(Size <= maxDrawValue, "Draw size less or equal to max.");
@@ -468,12 +467,11 @@ void SamplerInterface<Impl>::drawRnd(std::uint32_t rnd[Size]) const
 
 template <typename Impl>
 template <int Size>
-void SamplerInterface<Impl>::drawRnd(std::uint32_t range,
-                                     std::uint32_t rnd[Size]) const
+void SamplerInterface<Impl>::drawRnd(uint32_t range, uint32_t rnd[Size]) const
 {
 	assert(range > 0);
 
-	std::uint32_t integerRnd[Size];
+	uint32_t integerRnd[Size];
 	drawRnd<Size>(integerRnd);
 
 	for(int i = 0; i < Size; ++i)
@@ -486,7 +484,7 @@ template <typename Impl>
 template <int Size>
 void SamplerInterface<Impl>::drawRnd(float rnd[Size]) const
 {
-	std::uint32_t integerRnd[Size];
+	uint32_t integerRnd[Size];
 	drawRnd<Size>(integerRnd);
 
 	for(int i = 0; i < Size; ++i)

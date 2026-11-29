@@ -9,7 +9,7 @@
 
 #include "gpu.h"
 
-#include <cstdint>
+#include <stdint.h>
 
 /// @defgroup utilities Utilities API
 /// Simple utilities API and related functions.
@@ -42,7 +42,7 @@ constexpr auto floatOneOverTwoPower32 = 0x1p-32f; ///< 1 / 2^32
 /// @ingroup utilities
 /// @param [in] value Input integer value within the range [0, 2^32).
 /// @return Floating point number within the range [0, 1).
-OQMC_HOST_DEVICE inline float uintToFloat(std::uint32_t value)
+OQMC_HOST_DEVICE inline float uintToFloat(uint32_t value)
 {
 	// There are various methods for converting an integer to a float, each with
 	// a different balance of speed, quality and complexity.

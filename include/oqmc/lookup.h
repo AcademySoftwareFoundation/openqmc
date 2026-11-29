@@ -14,7 +14,7 @@
 #include "rotate.h"
 
 #include <cassert>
-#include <cstdint>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -31,8 +31,8 @@ namespace oqmc
 /// @param [in] value Sequence element.
 /// @param [in] hash Random number.
 /// @return Randomised element.
-OQMC_HOST_DEVICE constexpr std::uint32_t
-randomDigitScramble(std::uint32_t value, std::uint32_t hash)
+OQMC_HOST_DEVICE constexpr uint32_t randomDigitScramble(uint32_t value,
+                                                        uint32_t hash)
 {
 	return value ^ hash;
 }
@@ -55,9 +55,8 @@ randomDigitScramble(std::uint32_t value, std::uint32_t hash)
 /// @pre Table input must be pre-computed using an initialisation function.
 template <int Table, int Depth>
 OQMC_HOST_DEVICE inline void
-shuffledScrambledLookup(std::uint32_t index, std::uint32_t hash,
-                        const std::uint32_t table[][Table],
-                        std::uint32_t sample[Depth])
+shuffledScrambledLookup(uint32_t index, uint32_t hash,
+                        const uint32_t table[][Table], uint32_t sample[Depth])
 {
 	static_assert(Table >= Depth, "Table size is greater or equal to Depth.");
 	static_assert(Depth >= 1, "Pattern depth is greater or equal to one.");
