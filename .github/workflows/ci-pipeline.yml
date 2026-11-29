@@ -129,7 +129,8 @@ jobs:
       - uses: cachix/install-nix-action@v25
       - run: nix develop -ik HOME -c zig build run
         working-directory: examples/zig
-      - run: nix develop -ik HOME -c zig build -Dtarget=wasm32-freestanding
+      - run: nix develop -ik HOME -c zig build run
+        working-directory: examples/wasm
 
   test-unit:
     name: Run unit tests

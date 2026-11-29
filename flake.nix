@@ -50,6 +50,7 @@
             pkgs.python313Packages.notebook
             pkgs.zig
             pkgs.zls
+            pkgs.wasmtime
             hypothesis.packages.${system}.default
           ];
           inputsFrom = [

@@ -364,8 +364,9 @@ The package options are:
 The library needs no C or C++ library, so it also builds for freestanding
 targets, such as `zig build -Dtarget=wasm32-freestanding`.
 
-A working example is in the [examples/zig](examples/zig) directory, and is
-continuously validated.
+A working example is in the [examples/zig](examples/zig) directory, and a WASM
+(freestanding) example, run with [Wasmtime](https://wasmtime.dev), is in the
+[examples/wasm](examples/wasm) directory. Both are continuously validated.
 
 ### Library build options
 
