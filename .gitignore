@@ -118,6 +118,9 @@ html/
 zig-out/
 zig-pkg/
 
+# Cargo build output
+target/
+
 # Doxygen Awesome theme
 doxygen-awesome.css
 doxygen-awesome-sidebar-only.css

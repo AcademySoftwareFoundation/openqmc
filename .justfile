@@ -57,3 +57,4 @@
   rm -rf .zig-cache zig-out zig-pkg
   rm -rf examples/zig/.zig-cache examples/zig/zig-out examples/zig/zig-pkg
   rm -rf examples/wasm/.zig-cache examples/wasm/zig-out examples/wasm/zig-pkg
+  rm -rf target examples/rust/target

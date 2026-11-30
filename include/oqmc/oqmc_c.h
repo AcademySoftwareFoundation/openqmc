@@ -19,6 +19,9 @@
 ///
 /// With no definition it defaults to pmjbn.
 
+// The Rust package declares these functions by hand in src/lib.rs. Update it
+// when the declarations change.
+
 #ifndef OQMC_OQMC_C_H
 #define OQMC_OQMC_C_H
 
