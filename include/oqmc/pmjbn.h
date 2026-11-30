@@ -7,6 +7,7 @@
 #pragma once
 
 #include "bntables.h"
+#include "debug.h"
 #include "gpu.h"
 #include "lookup.h"
 #include "pcg.h"
@@ -14,10 +15,8 @@
 #include "state.h"
 #include "stochastic.h"
 
-#include <cassert>
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
+#include <stddef.h>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -30,12 +29,13 @@ class PmjBnImpl
 
 	struct CacheType
 	{
-		std::uint32_t samples[State64Bit::maxIndexSize][4];
-		std::uint32_t keyTable[bntables::size];
-		std::uint32_t rankTable[bntables::size];
+		uint32_t samples[State64Bit::maxIndexSize][4];
+		uint32_t scratch[State64Bit::maxIndexSize][2];
+		uint32_t keyTable[bntables::size];
+		uint32_t rankTable[bntables::size];
 	};
 
-	static constexpr std::size_t cacheSize = sizeof(CacheType);
+	static constexpr size_t cacheSize = sizeof(CacheType);
 	static void initialiseCache(void* cache);
 
 	/*AUTO_DEFINED*/ PmjBnImpl() = default;
@@ -49,10 +49,10 @@ class PmjBnImpl
 	OQMC_HOST_DEVICE PmjBnImpl newDomainDistrib(int key, int index) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawSample(std::uint32_t sample[Size]) const;
+	OQMC_HOST_DEVICE void drawSample(uint32_t sample[Size]) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawRnd(std::uint32_t rnd[Size]) const;
+	OQMC_HOST_DEVICE void drawRnd(uint32_t rnd[Size]) const;
 
 	State64Bit state;
 	const CacheType* cache;
@@ -60,29 +60,31 @@ class PmjBnImpl
 
 inline void PmjBnImpl::initialiseCache(void* cache)
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 
 	auto typedCache = static_cast<CacheType*>(cache);
 
-	stochasticPmjInit(State64Bit::maxIndexSize, typedCache->samples);
+	stochasticPmjInit(State64Bit::maxIndexSize, typedCache->samples,
+	                  typedCache->scratch);
 
-	std::memcpy(typedCache->keyTable, bntables::pmj::keyTable,
-	            sizeof(bntables::pmj::keyTable));
-	std::memcpy(typedCache->rankTable, bntables::pmj::rankTable,
-	            sizeof(bntables::pmj::rankTable));
+	for(int i = 0; i < bntables::size; ++i)
+	{
+		typedCache->keyTable[i] = bntables::pmj::keyTable[i];
+		typedCache->rankTable[i] = bntables::pmj::rankTable[i];
+	}
 }
 
 inline PmjBnImpl::PmjBnImpl(State64Bit state, const CacheType* cache)
     : state(state), cache(cache)
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 }
 
 inline PmjBnImpl::PmjBnImpl(int x, int y, int frame, int index,
                             const void* cache)
     : state(x, y, frame, index), cache(static_cast<const CacheType*>(cache))
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 }
 
 inline PmjBnImpl PmjBnImpl::newDomain(int key) const
@@ -101,7 +103,7 @@ inline PmjBnImpl PmjBnImpl::newDomainDistrib(int key, int index) const
 }
 
 template <int Size>
-void PmjBnImpl::drawSample(std::uint32_t sample[Size]) const
+void PmjBnImpl::drawSample(uint32_t sample[Size]) const
 {
 	constexpr auto xBits = State64Bit::spatialEncodeBitSizeX;
 	constexpr auto yBits = State64Bit::spatialEncodeBitSizeY;
@@ -120,7 +122,7 @@ void PmjBnImpl::drawSample(std::uint32_t sample[Size]) const
 }
 
 template <int Size>
-void PmjBnImpl::drawRnd(std::uint32_t rnd[Size]) const
+void PmjBnImpl::drawRnd(uint32_t rnd[Size]) const
 {
 	state.newDomain(state.pixelId).drawRnd<Size>(rnd);
 }

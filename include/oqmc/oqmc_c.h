@@ -304,10 +304,7 @@ OQMC_CABI void oqmc_sampler_draw_rnd_f(const oqmc_sampler* sampler, int size,
 #include "pmjbn.h"
 #endif
 
-#include <cassert>
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
+#include "debug.h"
 
 namespace
 {
@@ -341,12 +338,24 @@ static_assert(sizeof(Sampler) <= sizeof(oqmc_sampler),
 static_assert(alignof(Sampler) <= alignof(oqmc_sampler),
               "Sampler alignment must not exceed the value alignment.");
 
+// Copy the object representation byte by byte in place of memcpy, so that the
+// library doesn't depend on libc. The samplers are trivially copyable, so the
+// copy is valid, and compilers reduce the loop to plain loads and stores.
+void copyBytes(void* dest, const void* src, size_t count)
+{
+	const auto d = static_cast<unsigned char*>(dest);
+	const auto s = static_cast<const unsigned char*>(src);
+
+	for(size_t i = 0; i < count; ++i)
+	{
+		d[i] = s[i];
+	}
+}
+
 Sampler load(const oqmc_sampler* sampler)
 {
 	Sampler out;
-	// Cast to void* since GCC warns on memcpy into a class with private
-	// members; the samplers are trivially copyable, so the copy is valid.
-	std::memcpy(static_cast<void*>(&out), sampler, sizeof(out));
+	copyBytes(&out, sampler, sizeof(out));
 
 	return out;
 }
@@ -354,7 +363,7 @@ Sampler load(const oqmc_sampler* sampler)
 oqmc_sampler store(const Sampler& sampler)
 {
 	oqmc_sampler out{};
-	std::memcpy(&out, &sampler, sizeof(sampler));
+	copyBytes(&out, &sampler, sizeof(sampler));
 
 	return out;
 }
@@ -362,7 +371,7 @@ oqmc_sampler store(const Sampler& sampler)
 template <typename T>
 void drawSample(const Sampler& sampler, int size, T* sample)
 {
-	assert(size >= 1 && size <= 4);
+	OQMC_ASSERT(size >= 1 && size <= 4);
 
 	switch(size)
 	{
@@ -386,7 +395,7 @@ void drawSample(const Sampler& sampler, int size, T* sample)
 template <typename T>
 void drawRnd(const Sampler& sampler, int size, T* rnd)
 {
-	assert(size >= 1 && size <= 4);
+	OQMC_ASSERT(size >= 1 && size <= 4);
 
 	switch(size)
 	{

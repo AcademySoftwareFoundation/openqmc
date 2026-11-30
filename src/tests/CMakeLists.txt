@@ -38,6 +38,7 @@ mark_as_advanced(INSTALL_GTEST)
 add_executable(tests EXCLUDE_FROM_ALL
 	arch.cpp
 	bntables.cpp
+	debug.cpp
 	encode.cpp
 	float.cpp
 	gpu.cpp

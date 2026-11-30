@@ -3,20 +3,20 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright Contributors to the OpenQMC Project.
 
-# Check that the shared C ABI library depends on nothing beyond the C standard
-# library (libc), so that C consumers don't acquire other dependencies, such as
-# the C++ runtime. Check the library links only libc and exports only the C ABI
-# functions. The LLVM tools read both ELF and Mach-O, so the same commands work
-# on Linux and macOS. Also check and warn about unexpected symbol imports.
+# Check that a Release build of the shared C ABI library links and imports
+# nothing, so that consumers don't acquire dependencies such as libc or the C++
+# runtime, and that it exports only the C ABI functions. Debug builds link libc
+# for assert, so aren't checked. The LLVM tools read both ELF and Mach-O, so the
+# same commands work on Linux and macOS.
 
 set -eo pipefail
 
-# Libraries the library may link.
-allowed_libraries='^(libc\.so\.6|/usr/lib/libSystem\.B\.dylib)$'
+# Libraries the library may link. macOS requires libSystem.
+allowed_libraries='^/usr/lib/libSystem\.B\.dylib$'
 
-# Symbols the library may import, ignoring the underscore prefix on macOS. The
-# aim is to reduce this to nothing.
-allowed_symbols='^_?(free|malloc|memcpy)$'
+# Symbols the library may import. The macOS lazy binding helper may appear even
+# with nothing to bind.
+allowed_symbols='^dyld_stub_binder$'
 
 # Number of functions in the C ABI. Update when the API changes.
 export_count=12
@@ -48,7 +48,7 @@ status=0
 echo "Test result:"
 
 if echo "$libraries" | grep -q -v -E "$allowed_libraries|^$"; then
-	echo "Error: found a library beyond the C standard library."
+	echo "Error: found a linked library."
 	status=1
 fi
 
@@ -63,8 +63,8 @@ if echo "$exports" | grep -q -v -E "oqmc|^$"; then
 fi
 
 if echo "$imports" | grep -q -v -E "$allowed_symbols|^$"; then
-	echo "Warning: found an imported symbol that is not expected."
-	# just warn about unexpected symbols
+	echo "Error: found an imported symbol."
+	status=1
 fi
 
 if [ "$status" -eq 0 ]; then

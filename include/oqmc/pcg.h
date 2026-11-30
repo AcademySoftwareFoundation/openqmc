@@ -14,10 +14,10 @@
 
 #pragma once
 
+#include "debug.h"
 #include "gpu.h"
 
-#include <cassert>
-#include <cstdint>
+#include <stdint.h>
 
 /// @defgroup rngs Rng API
 /// Simple rng API and related functions.
@@ -76,7 +76,7 @@ namespace pcg
 /// @param [in] state Internal state of the PRNG.
 /// @return State after incrementation of index.
 /// @pre State must have been initialised using an init function.
-OQMC_HOST_DEVICE constexpr std::uint32_t stateTransition(std::uint32_t state)
+OQMC_HOST_DEVICE constexpr uint32_t stateTransition(uint32_t state)
 {
 	// LCG
 	return state * 747796405u + 2891336453u;
@@ -93,7 +93,7 @@ OQMC_HOST_DEVICE constexpr std::uint32_t stateTransition(std::uint32_t state)
 /// @param [in] state Internal state of the PRNG.
 /// @return Output PRNG number from sequence.
 /// @pre State must have been initialised using an init function.
-OQMC_HOST_DEVICE constexpr std::uint32_t output(std::uint32_t state)
+OQMC_HOST_DEVICE constexpr uint32_t output(uint32_t state)
 {
 	// RXS
 	state ^= state >> (4 + (state >> 28));
@@ -114,7 +114,7 @@ OQMC_HOST_DEVICE constexpr std::uint32_t output(std::uint32_t state)
 ///
 /// @ingroup rngs
 /// @return Initialised internal state of the PRNG.
-OQMC_HOST_DEVICE constexpr std::uint32_t init()
+OQMC_HOST_DEVICE constexpr uint32_t init()
 {
 	return stateTransition(0);
 }
@@ -127,7 +127,7 @@ OQMC_HOST_DEVICE constexpr std::uint32_t init()
 /// @ingroup rngs
 /// @param [in] seed Seed value for PRNG sequence.
 /// @return Initialised internal state of the PRNG.
-OQMC_HOST_DEVICE constexpr std::uint32_t init(std::uint32_t seed)
+OQMC_HOST_DEVICE constexpr uint32_t init(uint32_t seed)
 {
 	return init() + seed;
 }
@@ -140,7 +140,7 @@ OQMC_HOST_DEVICE constexpr std::uint32_t init(std::uint32_t seed)
 /// @ingroup rngs
 /// @param [in] key Hash key value.
 /// @return Output hash value.
-OQMC_HOST_DEVICE constexpr std::uint32_t hash(std::uint32_t key)
+OQMC_HOST_DEVICE constexpr uint32_t hash(uint32_t key)
 {
 	key = stateTransition(key);
 	return output(key);
@@ -159,7 +159,7 @@ OQMC_HOST_DEVICE constexpr std::uint32_t hash(std::uint32_t key)
 /// @param [in, out] state State value of the PRNG. Will be mutated.
 /// @return Output PRNG value from the sequence.
 /// @pre State must have been initialised using an init function.
-OQMC_HOST_DEVICE constexpr std::uint32_t rng(std::uint32_t& state)
+OQMC_HOST_DEVICE constexpr uint32_t rng(uint32_t& state)
 {
 	state = stateTransition(state);
 	return output(state);

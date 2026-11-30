@@ -7,10 +7,10 @@
 
 #pragma once
 
+#include "debug.h"
 #include "gpu.h"
 
-#include <cassert>
-#include <cstdint>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -37,15 +37,14 @@ namespace oqmc
 /// @param [in] value Full ranged 32 bit unsigned integer.
 /// @param [in] range Exclusive end of integer range. Greater than zero.
 /// @return Output value remapped within integer range.
-OQMC_HOST_DEVICE constexpr std::uint32_t uintToRange(std::uint32_t value,
-                                                     std::uint32_t range)
+OQMC_HOST_DEVICE constexpr uint32_t uintToRange(uint32_t value, uint32_t range)
 {
-	assert(range > 0);
+	OQMC_ASSERT(range > 0);
 
 	// Modern compilers will optimise this down to a standard mult instruction,
 	// avoiding 64 bits, taking only the upper order bits in the EAX register.
-	const auto x = static_cast<std::uint64_t>(value);
-	const auto y = static_cast<std::uint64_t>(range);
+	const auto x = static_cast<uint64_t>(value);
+	const auto y = static_cast<uint64_t>(range);
 	return x * y >> 32;
 }
 
@@ -60,10 +59,10 @@ OQMC_HOST_DEVICE constexpr std::uint32_t uintToRange(std::uint32_t value,
 /// @param [in] begin Inclusive beginning of integer range. Less than end.
 /// @param [in] end Exclusive end of integer range. Greater than begin.
 /// @return Output value remapped within integer range.
-OQMC_HOST_DEVICE constexpr std::uint32_t
-uintToRange(std::uint32_t value, std::uint32_t begin, std::uint32_t end)
+OQMC_HOST_DEVICE constexpr uint32_t uintToRange(uint32_t value, uint32_t begin,
+                                                uint32_t end)
 {
-	assert(begin < end);
+	OQMC_ASSERT(begin < end);
 
 	return uintToRange(value, end - begin) + begin;
 }

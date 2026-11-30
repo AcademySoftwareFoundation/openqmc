@@ -55,11 +55,16 @@ if(OPENQMC_BUILD_CABI)
 	target_compile_definitions(${PROJECT_NAME}_CABI PRIVATE OQMC_CABI_SAMPLER_${OPENQMC_CABI_SAMPLER})
 	target_link_libraries(${PROJECT_NAME}_CABI PRIVATE ${PROJECT_NAME})
 
-	# Link no default libraries except libc.
+	# Link nothing, not even the C runtime startup files, and stop the compiler
+	# adding calls to libc or the C++ runtime. Debug builds link libc for
+	# assert, and macOS requires libSystem.
 
 	if(NOT WIN32)
-		target_link_options(${PROJECT_NAME}_CABI PRIVATE -nodefaultlibs)
-		target_link_libraries(${PROJECT_NAME}_CABI PRIVATE c)
+		target_compile_options(${PROJECT_NAME}_CABI PRIVATE
+			-fno-builtin -fno-stack-protector -fno-exceptions -fno-rtti)
+		target_link_options(${PROJECT_NAME}_CABI PRIVATE -nostdlib)
+		target_link_libraries(${PROJECT_NAME}_CABI PRIVATE
+			$<$<OR:$<CONFIG:Debug>,$<BOOL:${APPLE}>>:c>)
 	endif()
 
 	# Add include directories

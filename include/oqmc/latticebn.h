@@ -7,16 +7,15 @@
 #pragma once
 
 #include "bntables.h"
+#include "debug.h"
 #include "gpu.h"
 #include "pcg.h"
 #include "rank1.h"
 #include "sampler.h"
 #include "state.h"
 
-#include <cassert>
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
+#include <stddef.h>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -29,11 +28,11 @@ class LatticeBnImpl
 
 	struct CacheType
 	{
-		std::uint32_t keyTable[bntables::size];
-		std::uint32_t rankTable[bntables::size];
+		uint32_t keyTable[bntables::size];
+		uint32_t rankTable[bntables::size];
 	};
 
-	static constexpr std::size_t cacheSize = sizeof(CacheType);
+	static constexpr size_t cacheSize = sizeof(CacheType);
 	static void initialiseCache(void* cache);
 
 	/*AUTO_DEFINED*/ LatticeBnImpl() = default;
@@ -47,10 +46,10 @@ class LatticeBnImpl
 	OQMC_HOST_DEVICE LatticeBnImpl newDomainDistrib(int key, int index) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawSample(std::uint32_t sample[Size]) const;
+	OQMC_HOST_DEVICE void drawSample(uint32_t sample[Size]) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawRnd(std::uint32_t rnd[Size]) const;
+	OQMC_HOST_DEVICE void drawRnd(uint32_t rnd[Size]) const;
 
 	State64Bit state;
 	const CacheType* cache;
@@ -58,27 +57,28 @@ class LatticeBnImpl
 
 inline void LatticeBnImpl::initialiseCache(void* cache)
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 
 	auto typedCache = static_cast<CacheType*>(cache);
 
-	std::memcpy(typedCache->keyTable, bntables::lattice::keyTable,
-	            sizeof(bntables::lattice::keyTable));
-	std::memcpy(typedCache->rankTable, bntables::lattice::rankTable,
-	            sizeof(bntables::lattice::rankTable));
+	for(int i = 0; i < bntables::size; ++i)
+	{
+		typedCache->keyTable[i] = bntables::lattice::keyTable[i];
+		typedCache->rankTable[i] = bntables::lattice::rankTable[i];
+	}
 }
 
 inline LatticeBnImpl::LatticeBnImpl(State64Bit state, const CacheType* cache)
     : state(state), cache(cache)
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 }
 
 inline LatticeBnImpl::LatticeBnImpl(int x, int y, int frame, int index,
                                     const void* cache)
     : state(x, y, frame, index), cache(static_cast<const CacheType*>(cache))
 {
-	assert(cache);
+	OQMC_ASSERT(cache);
 }
 
 inline LatticeBnImpl LatticeBnImpl::newDomain(int key) const
@@ -98,7 +98,7 @@ inline LatticeBnImpl LatticeBnImpl::newDomainDistrib(int key, int index) const
 }
 
 template <int Size>
-void LatticeBnImpl::drawSample(std::uint32_t sample[Size]) const
+void LatticeBnImpl::drawSample(uint32_t sample[Size]) const
 {
 	constexpr auto xBits = State64Bit::spatialEncodeBitSizeX;
 	constexpr auto yBits = State64Bit::spatialEncodeBitSizeY;
@@ -117,7 +117,7 @@ void LatticeBnImpl::drawSample(std::uint32_t sample[Size]) const
 }
 
 template <int Size>
-void LatticeBnImpl::drawRnd(std::uint32_t rnd[Size]) const
+void LatticeBnImpl::drawRnd(uint32_t rnd[Size]) const
 {
 	state.newDomain(state.pixelId).drawRnd<Size>(rnd);
 }

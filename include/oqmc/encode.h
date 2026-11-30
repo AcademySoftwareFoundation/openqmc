@@ -10,7 +10,7 @@
 
 #include "gpu.h"
 
-#include <cstdint>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -42,7 +42,7 @@ struct EncodeKey
 /// @param [in] key Key of coordinates to encode.
 /// @return Encoded 16 bit integer.
 template <int XBits, int YBits, int ZBits>
-OQMC_HOST_DEVICE inline std::uint16_t encodeBits16(EncodeKey key)
+OQMC_HOST_DEVICE inline uint16_t encodeBits16(EncodeKey key)
 {
 	constexpr auto sum = XBits + YBits + ZBits;
 
@@ -56,7 +56,7 @@ OQMC_HOST_DEVICE inline std::uint16_t encodeBits16(EncodeKey key)
 	constexpr auto offsetY = XBits;
 	constexpr auto offsetZ = XBits + YBits;
 
-	std::uint16_t value = 0;
+	uint16_t value = 0;
 	value |= (key.x & maskX) << offsetX;
 	value |= (key.y & maskY) << offsetY;
 	value |= (key.z & maskZ) << offsetZ;
@@ -78,7 +78,7 @@ OQMC_HOST_DEVICE inline std::uint16_t encodeBits16(EncodeKey key)
 /// @param [in] value Encoded 16 bit integer.
 /// @return Key of encoded coordinates.
 template <int XBits, int YBits, int ZBits>
-OQMC_HOST_DEVICE inline EncodeKey decodeBits16(std::uint16_t value)
+OQMC_HOST_DEVICE inline EncodeKey decodeBits16(uint16_t value)
 {
 	constexpr auto sum = XBits + YBits + ZBits;
 

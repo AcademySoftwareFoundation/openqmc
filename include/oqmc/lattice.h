@@ -11,8 +11,8 @@
 #include "sampler.h"
 #include "state.h"
 
-#include <cstddef>
-#include <cstdint>
+#include <stddef.h>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -23,7 +23,7 @@ class LatticeImpl
 	// See SamplerInterface for public API documentation.
 	friend SamplerInterface<LatticeImpl>;
 
-	static constexpr std::size_t cacheSize = 0;
+	static constexpr size_t cacheSize = 0;
 	static void initialiseCache(void* cache);
 
 	/*AUTO_DEFINED*/ LatticeImpl() = default;
@@ -37,10 +37,10 @@ class LatticeImpl
 	OQMC_HOST_DEVICE LatticeImpl newDomainDistrib(int key, int index) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawSample(std::uint32_t sample[Size]) const;
+	OQMC_HOST_DEVICE void drawSample(uint32_t sample[Size]) const;
 
 	template <int Size>
-	OQMC_HOST_DEVICE void drawRnd(std::uint32_t rnd[Size]) const;
+	OQMC_HOST_DEVICE void drawRnd(uint32_t rnd[Size]) const;
 
 	State64Bit state;
 };
@@ -77,13 +77,13 @@ inline LatticeImpl LatticeImpl::newDomainDistrib(int key, int index) const
 }
 
 template <int Size>
-void LatticeImpl::drawSample(std::uint32_t sample[Size]) const
+void LatticeImpl::drawSample(uint32_t sample[Size]) const
 {
 	shuffledRotatedLattice<Size>(state.sampleId, state.patternId, sample);
 }
 
 template <int Size>
-void LatticeImpl::drawRnd(std::uint32_t rnd[Size]) const
+void LatticeImpl::drawRnd(uint32_t rnd[Size]) const
 {
 	state.drawRnd<Size>(rnd);
 }

@@ -9,7 +9,7 @@
 
 #include "gpu.h"
 
-#include <cstdint>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -22,7 +22,7 @@ namespace oqmc
 /// @ingroup utilities
 /// @param [in] value Integer value to reverse.
 /// @return Reversed integer value.
-OQMC_HOST_DEVICE constexpr std::uint32_t reverseBits32(std::uint32_t value)
+OQMC_HOST_DEVICE constexpr uint32_t reverseBits32(uint32_t value)
 {
 #if defined(__CUDA_ARCH__)
 	value = __brev(value);
@@ -50,7 +50,7 @@ OQMC_HOST_DEVICE constexpr std::uint32_t reverseBits32(std::uint32_t value)
 /// @ingroup utilities
 /// @param [in] value Integer value to reverse.
 /// @return Reversed integer value.
-OQMC_HOST_DEVICE constexpr std::uint16_t reverseBits16(std::uint16_t value)
+OQMC_HOST_DEVICE constexpr uint16_t reverseBits16(uint16_t value)
 {
 #if defined(__CUDA_ARCH__)
 	value = __brev(value) >> 16;

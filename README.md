@@ -54,8 +54,9 @@ Project features are:
 - Unit and statistical testing.
 - Modern [CMake](https://cmake.org/) based build system.
 - Header only C++ implementation.
+- Builds for freestanding WebAssembly (WASM).
+- No dependencies, not even the C or C++ standard library.
 - Language bindings via C ABI (C, Zig).
-- No dependencies beyond the C Standard Library.
 - Includes tools, docs and examples.
 
 The API lets you focus on writing graphics algorithms while getting bias-free
@@ -360,8 +361,12 @@ The package options are:
   for use from C and C++. Option values can be `true` or `false`. Default
   value is `false`.
 
-A working example is in the [examples/zig](examples/zig) directory, and is
-continuously validated.
+The library needs no C or C++ library, so it also builds for freestanding
+targets, such as `zig build -Dtarget=wasm32-freestanding`.
+
+A working example is in the [examples/zig](examples/zig) directory, and a WASM
+(freestanding) example, run with [Wasmtime](https://wasmtime.dev), is in the
+[examples/wasm](examples/wasm) directory. Both are continuously validated.
 
 ### Library build options
 
@@ -1259,12 +1264,17 @@ code is also the tooling and testing. This is found under the src directory.
 
 The directories are:
 
-- `cmake`: CMake examples for adding OpenQMC as a dependency.
+- `cmake`: CMake install and package configuration.
 - `doxygen`: Extra static pages for Doxygen API documentation site.
+- `examples`: Examples for adding OpenQMC as a dependency, using CMake, C, Zig
+  and WebAssembly.
 - `images`: Documentation images generated using the tools and notebooks.
 - `include`: OpenQMC library source code.
+- `mkdocs`: Extra pages and assets for the MkDocs documentation site.
 - `python`: Jupyter notebooks and Python wrapper for tooling.
 - `scripts`: Utility scripts for command line and CI usage.
+- `specs`: Design specifications, such as for the C ABI.
+- `src`: Source for the C ABI library.
 - `src/tests`: Unit and statistical hypothesis testing.
 - `src/tools`: Project tooling for analysis and offline optimisation.
 - `tsc`: Project TSC process documentation.

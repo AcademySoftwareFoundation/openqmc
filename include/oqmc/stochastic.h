@@ -11,12 +11,11 @@
 
 #pragma once
 
+#include "debug.h"
 #include "lookup.h"
 #include "pcg.h"
 
-#include <cassert>
-#include <cstdint>
-#include <cstdlib>
+#include <stdint.h>
 
 namespace oqmc
 {
@@ -26,20 +25,24 @@ namespace oqmc
 /// Given a data array and size, compute the corresponding progressive
 /// multi-jittered (0,2) sequence value for each element of the array. Each
 /// element in the array is a 4 dimensional sample. Number of samples must be
-/// larger than zero and no more than 2^16.
+/// larger than zero and no more than 2^16. The caller provides scratch memory
+/// so that the function needs no allocation.
 ///
-/// @param [in] nsamples Size of the table array.
+/// @param [in] nsamples Size of the table and scratch arrays.
 /// @param [out] table Output array of 4 dimensional samples.
-inline void stochasticPmjInit(int nsamples, std::uint32_t table[][4])
+/// @param [out] scratch Working array of 2 dimensional samples. Contents on
+/// return are unspecified.
+inline void stochasticPmjInit(int nsamples, uint32_t table[][4],
+                              uint32_t scratch[][2])
 {
 	[[maybe_unused]] constexpr auto maxIndexSize =
 	    0x10000; // 2^16 index upper limit.
 
-	assert(nsamples >= 1);
-	assert(nsamples <= maxIndexSize);
+	OQMC_ASSERT(nsamples >= 1);
+	OQMC_ASSERT(nsamples <= maxIndexSize);
 
 	// clang-format off
-	constexpr std::uint16_t pmjXors[2][16] = {
+	constexpr uint16_t pmjXors[2][16] = {
 		{
 		0b0000000000000000,
 		0b0000000000000000,
@@ -80,17 +83,13 @@ inline void stochasticPmjInit(int nsamples, std::uint32_t table[][4])
 	};
 	// clang-format on
 
-	// Allocate with malloc rather than new, so that consumers of the C ABI
-	// library do not acquire a dependency on the C++ runtime.
-	const auto buffer = static_cast<std::uint32_t (*)[2]>(
-	    std::malloc(sizeof(std::uint32_t[2]) * nsamples));
-	assert(buffer != nullptr);
+	OQMC_ASSERT(scratch);
 
 	auto state = pcg::init();
 
 	for(int k = 0; k < 2; ++k)
 	{
-		buffer[0][k] = pcg::rng(state);
+		scratch[0][k] = pcg::rng(state);
 	}
 
 	for(int prevLen = 1, logN = 0; prevLen < nsamples; prevLen *= 2, ++logN)
@@ -104,21 +103,19 @@ inline void stochasticPmjInit(int nsamples, std::uint32_t table[][4])
 
 				const auto j = i1 ^ pmjXors[k][logN];
 
-				const auto prevStratum = buffer[j][k] & ~bitMask;
+				const auto prevStratum = scratch[j][k] & ~bitMask;
 				const auto nextStratum = prevStratum ^ swapBit;
 
-				buffer[i2][k] = nextStratum | (pcg::rng(state) & bitMask);
+				scratch[i2][k] = nextStratum | (pcg::rng(state) & bitMask);
 			}
 		}
 	}
 
 	for(int i = 0; i < nsamples; ++i)
 	{
-		shuffledScrambledLookup<2, 2>(i, pcg::hash(0), buffer, &table[i][0]);
-		shuffledScrambledLookup<2, 2>(i, pcg::hash(1), buffer, &table[i][2]);
+		shuffledScrambledLookup<2, 2>(i, pcg::hash(0), scratch, &table[i][0]);
+		shuffledScrambledLookup<2, 2>(i, pcg::hash(1), scratch, &table[i][2]);
 	}
-
-	std::free(buffer);
 }
 
 } // namespace oqmc
