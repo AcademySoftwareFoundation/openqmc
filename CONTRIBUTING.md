@@ -86,7 +86,7 @@ If there are any formatting errors, these should ideally be resolved prior to co
 ./scripts/fix-format.sh
 ```
 
-For automated formatting upon save in your editor, make sure your development environment is set up to use both ClangFormat and Black. This can be done using the [Language Server Protocol](https://microsoft.github.io/language-server-protocol).
+For automated formatting upon save in your editor, make sure your development environment is set up to use both ClangFormat and Ruff. This can be done using the [Language Server Protocol](https://microsoft.github.io/language-server-protocol).
 
 ## Linting
 
@@ -98,7 +98,7 @@ Code linting is evaluated against a set of rules for both C++ and Python. These 
 
 If there are errors, these should ideally be addressed prior to committing the changes. If this is not done then the CI process will fail and prevent those changes from merging.
 
-For automated diagnostic checks in your editor, make sure your development environment is set up to integrate both ClangTidy and Flake8. This can be done using [Language Server Protocol](https://microsoft.github.io/language-server-protocol).
+For automated diagnostic checks in your editor, make sure your development environment is set up to integrate ClangTidy, Ruff and ty. This can be done using [Language Server Protocol](https://microsoft.github.io/language-server-protocol).
 
 ## Coverage
 
