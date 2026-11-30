@@ -130,7 +130,7 @@ cmake --preset base -D CMAKE_BUILD_TYPE=Debug -D CMAKE_INSTALL_PREFIX=install -D
 cmake --build --preset base --target install && rm -rf build
 
 # Then build the example C program and run to test
-cmake -S cmake/examples/cabi -B build -D CMAKE_INSTALL_PREFIX=install -D CMAKE_C_EXTENSIONS=OFF -D CMAKE_C_FLAGS="-Wall -Wextra -Wpedantic -Werror"
+cmake -S examples/cmake/cabi -B build -D CMAKE_INSTALL_PREFIX=install -D CMAKE_C_EXTENSIONS=OFF -D CMAKE_C_FLAGS="-Wall -Wextra -Wpedantic -Werror"
 cmake --build build && ./build/example-cabi
 ```
 

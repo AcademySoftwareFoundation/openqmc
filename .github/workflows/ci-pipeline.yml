@@ -64,7 +64,7 @@ jobs:
       - uses: actions/checkout@v7
       - run: cmake --preset base -D CMAKE_BUILD_TYPE=Debug -D CMAKE_INSTALL_PREFIX=install -D OPENQMC_BUILD_CABI=ON -D OPENQMC_CABI_SHARED_LIB=${{ matrix.shared }} -D OPENQMC_CABI_SAMPLER=${{ matrix.sampler }}
       - run: cmake --build --preset base --target install && rm -rf build
-      - run: cmake -S cmake/examples/cabi -B build -D CMAKE_INSTALL_PREFIX=install -D CMAKE_C_EXTENSIONS=OFF -D CMAKE_C_FLAGS="-Wall -Wextra -Wpedantic -Werror"
+      - run: cmake -S examples/cmake/cabi -B build -D CMAKE_INSTALL_PREFIX=install -D CMAKE_C_EXTENSIONS=OFF -D CMAKE_C_FLAGS="-Wall -Wextra -Wpedantic -Werror"
       - run: cmake --build build && ./build/example-cabi
 
   install:
@@ -96,7 +96,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with: {name: install, path: "install"}
 
-      - run: cmake -S cmake/examples/config -B build -D CMAKE_INSTALL_PREFIX=install
+      - run: cmake -S examples/cmake/config -B build -D CMAKE_INSTALL_PREFIX=install
       - run: cmake --build build
       - run: ./build/example-config
 
@@ -106,7 +106,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - run: cmake -S cmake/examples/submodule -B build
+      - run: cmake -S examples/cmake/submodule -B build
       - run: cmake --build build
       - run: ./build/example-submodule
 
@@ -116,9 +116,19 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - run: cmake -S cmake/examples/include -B build
+      - run: cmake -S examples/cmake/include -B build
       - run: cmake --build build
       - run: ./build/example-include
+
+  example-zig:
+    name: Check Zig
+    needs: install
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v25
+      - run: nix develop -ik HOME -c zig build run
+        working-directory: examples/zig
 
   test-unit:
     name: Run unit tests
@@ -126,6 +136,7 @@ jobs:
       - example-config
       - example-submodule
       - example-include
+      - example-zig
     strategy:
       matrix:
         build: [Release, Debug]
@@ -142,6 +153,7 @@ jobs:
       - example-config
       - example-submodule
       - example-include
+      - example-zig
     strategy:
       matrix:
         sampler: [PMJ, PMJBN, SOBOL, SOBOLBN, LATTICE, LATTICEBN]

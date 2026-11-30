@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GPU coverage on the CI pipeline is restored using ASWF hosted T4 runners, building the tools as CUDA and validating device results against CPU reference data.
 - A C ABI in `oqmc/oqmc_c.h` for using the samplers from C, and other languages with a C foreign function interface. The optional `liboqmc` library is built with the `OPENQMC_BUILD_CABI` CMake option and exported as `OpenQMC::CABI`, wrapping the sampler set by `OPENQMC_CABI_SAMPLER`. `OPENQMC_CABI_SHARED_LIB` and `OPENQMC_CABI_FORCE_PIC` select the library type, and the library depends on nothing beyond the C standard library (libc).
 - C ABI coverage on the CI pipeline, testing the C ABI against the C++ API for every sampler, checking the shared library depends only on the C standard library, and building a downstream C example.
+- A Zig package for using the samplers from Zig 0.17, building `liboqmc` from source without CMake. Its `oqmc` module is translated from `oqmc/oqmc_c.h`, so no hand written bindings are needed. The `sampler` option sets the sampler wrapped by the library, and the `shared` option builds a shared library for C and C++ users.
+- Zig coverage on the CI pipeline, checking the formatting of Zig files and building a downstream Zig example.
 
 ### Changed
 
