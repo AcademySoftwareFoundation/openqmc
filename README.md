@@ -56,7 +56,7 @@ Project features are:
 - Header only C++ implementation.
 - Builds for freestanding WebAssembly (WASM).
 - No dependencies, not even the C or C++ standard library.
-- Language bindings via C ABI (C, Zig).
+- Language bindings via C ABI (C, Zig, Rust).
 - Includes tools, docs and examples.
 
 The API lets you focus on writing graphics algorithms while getting bias-free
@@ -181,7 +181,7 @@ git clone git@github.com:AcademySoftwareFoundation/openqmc.git
 There are three methods for adding the library as an upstream
 dependency to another C++ project. Examples of each of these are in the
 [examples/cmake](examples/cmake) directory. These are working examples and are
-continuously validated. For C and Zig, see the dedicated sections below.
+continuously validated. For C, Zig and Rust, see the dedicated sections below.
 
 ### Add library as a submodule
 
@@ -367,6 +367,35 @@ targets, such as `zig build -Dtarget=wasm32-freestanding`.
 A working example is in the [examples/zig](examples/zig) directory, and a WASM
 (freestanding) example, run with [Wasmtime](https://wasmtime.dev), is in the
 [examples/wasm](examples/wasm) directory. Both are continuously validated.
+
+### Add Rust package
+
+Rust projects can depend on the `openqmc` package with Cargo, which builds the
+C library from source without CMake. The package requires Rust 1.85. Add it to
+your `Cargo.toml` with:
+
+```bash
+cargo add openqmc --git https://github.com/AcademySoftwareFoundation/openqmc --features sobol
+```
+
+The crate wraps the C API in a safe Rust API, so no `unsafe` code is needed.
+Samplers borrow the cache, so they can't outlive it:
+
+```rust
+let cache = openqmc::Cache::new();
+
+let pixel = cache.sampler(x, y, 0, index);
+let domain = pixel.new_domain(0);
+
+let sample: [f32; 2] = domain.draw_sample_f32();
+```
+
+The sampler wrapped by the library is set with one of the features `pmj`,
+`pmjbn`, `sobol`, `sobolbn`, `lattice` or `latticebn`. With no feature the
+default is `pmjbn`. Libraries should leave the sampler to the final binary.
+
+A working example is in the [examples/rust](examples/rust) directory, and is
+continuously validated.
 
 ### Library build options
 
@@ -1266,8 +1295,7 @@ The directories are:
 
 - `cmake`: CMake install and package configuration.
 - `doxygen`: Extra static pages for Doxygen API documentation site.
-- `examples`: Examples for adding OpenQMC as a dependency, using CMake, C, Zig
-  and WebAssembly.
+- `examples`: Examples for adding OpenQMC as a dependency.
 - `images`: Documentation images generated using the tools and notebooks.
 - `include`: OpenQMC library source code.
 - `mkdocs`: Extra pages and assets for the MkDocs documentation site.

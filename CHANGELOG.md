@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - C ABI coverage on the CI pipeline, testing the C ABI against the C++ API for every sampler, checking a release build of the library links nothing, and building a downstream C example.
 - A Zig package for using the samplers from Zig 0.17, building `liboqmc` from source without CMake. Its `oqmc` module is translated from `oqmc/oqmc_c.h`, so no hand written bindings are needed. The `sampler` option sets the sampler wrapped by the library, and the `shared` option builds a shared library for C and C++ users. The library needs no C or C++ library, so it also builds for freestanding targets, such as `wasm32-freestanding`.
 - Zig coverage on the CI pipeline, checking the formatting of Zig files, building a downstream Zig example, and running a downstream `wasm32-freestanding` example with Wasmtime, which the development environment now provides.
+- An `openqmc` Rust package for using the samplers from Rust, building `liboqmc` from source without CMake. It wraps the C ABI in a safe Rust API, so no `unsafe` code is needed. The `pmj`, `pmjbn`, `sobol`, `sobolbn`, `lattice` and `latticebn` features set the sampler wrapped by the library, defaulting to `pmjbn` when none is enabled.
+- Rust coverage on the CI pipeline, checking the formatting of Rust files and building a downstream Rust example. The development environment now provides the Rust toolchain.
 - `OQMC_ASSERT` in `oqmc/debug.h`, which the library uses in place of `assert`. It uses `assert` from the C library where one is available, and otherwise, such as on freestanding targets, checks nothing.
 
 ### Changed
