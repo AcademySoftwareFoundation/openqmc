@@ -1532,7 +1532,7 @@ generator. Instructions on getting Ninja are on their site. If you would like to
 use a different generator, you can pass a parameter to `setup`:
 
 ```bash
-just setup `Unix Makefiles`
+just setup 'Unix Makefiles'
 ```
 
 Another useful recipe is `clean` which will remove the build directory and reset
