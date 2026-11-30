@@ -210,6 +210,17 @@ mark_as_advanced(FORCE OPENQMC_CABI_FORCE_PIC)
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenQMC::OpenQMC)
 ```
 
+Alternatively, you can fetch the library with `FetchContent`:
+
+```cmake
+FetchContent_Declare(
+	openqmc
+	GIT_REPOSITORY https://github.com/AcademySoftwareFoundation/openqmc
+	GIT_TAG        main
+	EXCLUDE_FROM_ALL
+	FIND_PACKAGE_ARGS QUIET CONFIG NAMES OpenQMC)
+```
+
 ### Add library as a config-module
 
 Another good option is to install the library and use the same configuration
@@ -375,7 +386,7 @@ C library from source without CMake. The package requires Rust 1.85. Add it to
 your `Cargo.toml` with:
 
 ```bash
-cargo add openqmc --git https://github.com/AcademySoftwareFoundation/openqmc --features sobol
+cargo add openqmc --git https://github.com/AcademySoftwareFoundation/openqmc --branch main --features sobol
 ```
 
 The crate wraps the C API in a safe Rust API, so no `unsafe` code is needed.
