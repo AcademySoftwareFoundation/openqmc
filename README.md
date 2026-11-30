@@ -1553,6 +1553,13 @@ Here is an example of a recipe building and running the tests:
 just test
 ```
 
+Before committing, you can fix formatting and check for linting errors with:
+
+```bash
+just format
+just lint
+```
+
 ### Notebooks
 
 All Jupyter notebooks used to author the images on this page are under the

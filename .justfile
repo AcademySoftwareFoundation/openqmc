@@ -25,6 +25,14 @@
 @test: (build 'tests')
   ctest --preset {{os_family()}}
 
+# fix formatting of all files
+@format:
+  scripts/fix-format.sh
+
+# check all files for linting errors
+@lint:
+  scripts/check-lint.sh
+
 # open up a jupyter notebook
 @notebook: build
   jupyter lab --ip 0.0.0.0 --allow-root python/notebooks

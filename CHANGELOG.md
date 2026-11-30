@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - An `openqmc` Rust package for using the samplers from Rust, building `liboqmc` from source without CMake. It wraps the C ABI in a safe Rust API, so no `unsafe` code is needed. The `pmj`, `pmjbn`, `sobol`, `sobolbn`, `lattice` and `latticebn` features set the sampler wrapped by the library, defaulting to `pmjbn` when none is enabled.
 - Rust coverage on the CI pipeline, checking the formatting of Rust files and building a downstream Rust example. The development environment now provides the Rust toolchain.
 - `OQMC_ASSERT` in `oqmc/debug.h`, which the library uses in place of `assert`. It uses `assert` from the C library where one is available, and otherwise, such as on freestanding targets, checks nothing.
+- `just format` and `just lint` recipes, which fix formatting and check for linting errors with the scripts in `scripts/`.
 
 ### Changed
 
