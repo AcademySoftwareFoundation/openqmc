@@ -13,3 +13,6 @@ git ls-files | grep -E '\.(py)$' | xargs ruff format --diff --quiet
 
 zig version
 git ls-files | grep -E '\.(zig|zon)$' | xargs zig fmt --check
+
+rustfmt --version
+git ls-files | grep -E '\.(rs)$' | xargs rustfmt --edition 2024 --check

@@ -51,6 +51,11 @@
             pkgs.zig
             pkgs.zls
             pkgs.wasmtime
+            pkgs.cargo
+            pkgs.rustc
+            pkgs.rustfmt
+            pkgs.clippy
+            pkgs.rust-analyzer
             hypothesis.packages.${system}.default
           ];
           inputsFrom = [

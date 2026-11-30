@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright Contributors to the OpenQMC Project.
+
+[package]
+name = "openqmc"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Quasi-Monte Carlo sampling library for rendering and graphics applications"
+license = "Apache-2.0"
+repository = "https://github.com/AcademySoftwareFoundation/openqmc"
+links = "oqmc"
+autoexamples = false
+autotests = false
+autobenches = false
+include = [
+    "/Cargo.toml",
+    "/build.rs",
+    "/src/lib.rs",
+    "/include/oqmc",
+    "/src/oqmc_impl.cpp",
+    "/LICENSE",
+    "/LICENSE-NVIDIA",
+]
+
+# Sampler wrapped by the C ABI library, chosen at build time. Enable at most
+# one; with none enabled the default is pmjbn. Libraries should leave the
+# choice to the final binary.
+[features]
+pmj = []
+pmjbn = []
+sobol = []
+sobolbn = []
+lattice = []
+latticebn = []
+
+[build-dependencies]
+cc = "1.2"

@@ -132,6 +132,17 @@ jobs:
       - run: nix develop -ik HOME -c zig build run
         working-directory: examples/wasm
 
+  example-rust:
+    name: Check Rust
+    needs: install
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v25
+      - run: nix develop -ik HOME -c cargo test
+      - run: nix develop -ik HOME -c cargo run
+        working-directory: examples/rust
+
   test-unit:
     name: Run unit tests
     needs:
@@ -139,6 +150,7 @@ jobs:
       - example-submodule
       - example-include
       - example-zig
+      - example-rust
     strategy:
       matrix:
         build: [Release, Debug]
@@ -156,6 +168,7 @@ jobs:
       - example-submodule
       - example-include
       - example-zig
+      - example-rust
     strategy:
       matrix:
         sampler: [PMJ, PMJBN, SOBOL, SOBOLBN, LATTICE, LATTICEBN]
