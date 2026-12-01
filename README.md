@@ -181,7 +181,8 @@ git clone git@github.com:AcademySoftwareFoundation/openqmc.git
 There are three methods for adding the library as an upstream
 dependency to another C++ project. Examples of each of these are in the
 [examples/cmake](examples/cmake) directory. These are working examples and are
-continuously validated. For C, Zig and Rust, see the dedicated sections below.
+continuously validated. For C, see the dedicated section below, and for Zig and
+Rust, see [language bindings](#add-zig-package).
 
 ### Add library as a submodule
 
@@ -208,6 +209,17 @@ mark_as_advanced(FORCE OPENQMC_CABI_FORCE_PIC)
 
 # Add dependencies
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenQMC::OpenQMC)
+```
+
+Alternatively, you can fetch the library with `FetchContent`:
+
+```cmake
+FetchContent_Declare(
+	openqmc
+	GIT_REPOSITORY https://github.com/AcademySoftwareFoundation/openqmc
+	GIT_TAG        main
+	EXCLUDE_FROM_ALL
+	FIND_PACKAGE_ARGS QUIET CONFIG NAMES OpenQMC)
 ```
 
 ### Add library as a config-module
@@ -312,6 +324,49 @@ can't bind to one another. The static `liboqmc` library does this for you.
 When compiling with hidden visibility, define `OQMC_CABI_EXPORT_SYMBOLS` to
 export only the C functions from a shared library.
 
+### Library build options
+
+When adding the library using CMake, there are a set of configuration options
+which apply to downstream projects. The options are:
+
+- `OPENQMC_ARCH_TYPE`: Sets the architecture to optimise for on the CPU, or to
+  target NVIDIA GPUs. Option values can be `Scalar`, `SSE`, `AVX`, `ARM` or
+  `GPU`. Default value is `Scalar`.
+- `OPENQMC_BUILD_CABI`: Builds the C ABI library for use from C and other
+  languages. Option values can be `ON` or `OFF`. Default value is `OFF`.
+- `OPENQMC_CABI_SAMPLER`: Sets the sampler wrapped by the C ABI library. Option
+  values can be `PMJ`, `PMJBN`, `SOBOL`, `SOBOLBN`, `LATTICE` or `LATTICEBN`.
+  Default value is `PMJBN`.
+- `OPENQMC_CABI_SHARED_LIB`: You can request a shared C library instead of the
+  default static. This also automatically enables PIC. Option values can be `ON`
+  or `OFF`. Default value is `OFF`.
+- `OPENQMC_CABI_FORCE_PIC`: When compiling a static C library and the downstream
+  project is a shared library, you can force enable PIC. Option values can be
+  `ON` or `OFF`. Default value is `OFF`.
+
+## Versioning
+
+Version numbers follow [Semantic Versioning](http://semver.org/) to indicate
+how changes affect the API between releases of the library. Given a version
+number MAJOR.MINOR.PATCH, incrementing a version means:
+
+1. MAJOR indicates an incompatible API change.
+2. MINOR indicates a backwards compatible feature addition.
+3. PATCH indicates a backwards compatible bug fix.
+
+Additional labels for pre-release and build metadata may be present as
+extensions to the MAJOR.MINOR.PATCH format.
+
+You can access details on what changed for each new version at
+[CHANGELOG.md](CHANGELOG.md). This follows the format from [Keep a
+Changelog](https://keepachangelog.com/en/1.0.0/).
+<!-- MKDOCS_SPLIT_END -->
+
+## Language bindings
+
+<!-- MKDOCS_SPLIT: bindings.md -->
+The Zig and Rust packages build on the [C library](#add-c-library).
+
 ### Add Zig package
 
 Zig projects can depend on the library with the Zig package manager, which
@@ -375,7 +430,7 @@ C library from source without CMake. The package requires Rust 1.85. Add it to
 your `Cargo.toml` with:
 
 ```bash
-cargo add openqmc --git https://github.com/AcademySoftwareFoundation/openqmc --features sobol
+cargo add openqmc --git https://github.com/AcademySoftwareFoundation/openqmc --branch main --features sobol
 ```
 
 The crate wraps the C API in a safe Rust API, so no `unsafe` code is needed.
@@ -396,43 +451,6 @@ default is `pmjbn`. Libraries should leave the sampler to the final binary.
 
 A working example is in the [examples/rust](examples/rust) directory, and is
 continuously validated.
-
-### Library build options
-
-When adding the library using CMake, there are a set of configuration options
-which apply to downstream projects. The options are:
-
-- `OPENQMC_ARCH_TYPE`: Sets the architecture to optimise for on the CPU, or to
-  target NVIDIA GPUs. Option values can be `Scalar`, `SSE`, `AVX`, `ARM` or
-  `GPU`. Default value is `Scalar`.
-- `OPENQMC_BUILD_CABI`: Builds the C ABI library for use from C and other
-  languages. Option values can be `ON` or `OFF`. Default value is `OFF`.
-- `OPENQMC_CABI_SAMPLER`: Sets the sampler wrapped by the C ABI library. Option
-  values can be `PMJ`, `PMJBN`, `SOBOL`, `SOBOLBN`, `LATTICE` or `LATTICEBN`.
-  Default value is `PMJBN`.
-- `OPENQMC_CABI_SHARED_LIB`: You can request a shared C library instead of the
-  default static. This also automatically enables PIC. Option values can be `ON`
-  or `OFF`. Default value is `OFF`.
-- `OPENQMC_CABI_FORCE_PIC`: When compiling a static C library and the downstream
-  project is a shared library, you can force enable PIC. Option values can be
-  `ON` or `OFF`. Default value is `OFF`.
-
-## Versioning
-
-Version numbers follow [Semantic Versioning](http://semver.org/) to indicate
-how changes affect the API between releases of the library. Given a version
-number MAJOR.MINOR.PATCH, incrementing a version means:
-
-1. MAJOR indicates an incompatible API change.
-2. MINOR indicates a backwards compatible feature addition.
-3. PATCH indicates a backwards compatible bug fix.
-
-Additional labels for pre-release and build metadata may be present as
-extensions to the MAJOR.MINOR.PATCH format.
-
-You can access details on what changed for each new version at
-[CHANGELOG.md](CHANGELOG.md). This follows the format from [Keep a
-Changelog](https://keepachangelog.com/en/1.0.0/).
 <!-- MKDOCS_SPLIT_END -->
 
 ## API reference
@@ -1299,7 +1317,7 @@ The directories are:
 - `images`: Documentation images generated using the tools and notebooks.
 - `include`: OpenQMC library source code.
 - `mkdocs`: Extra pages and assets for the MkDocs documentation site.
-- `python`: Jupyter notebooks and Python wrapper for tooling.
+- `notebooks`: Jupyter notebooks and Python wrapper for tooling.
 - `scripts`: Utility scripts for command line and CI usage.
 - `specs`: Design specifications, such as for the C ABI.
 - `src`: Source for the C ABI library.
@@ -1392,7 +1410,8 @@ key tools:
 
 You can access the library's C API via a Python CTypes wrapper. On Unix this
 just requires the `TOOLSPATH` environment variable to point towards the shared
-library binary and importing the [python/wrapper.py](python/wrapper.py) module.
+library binary and importing the [notebooks/wrapper.py](notebooks/wrapper.py)
+module.
 
 This library is also linked against multiple CLI commands found in the
 [src/tools/cli](src/tools/cli) folder. Once you have compiled the tools, you
@@ -1532,7 +1551,7 @@ generator. Instructions on getting Ninja are on their site. If you would like to
 use a different generator, you can pass a parameter to `setup`:
 
 ```bash
-just setup `Unix Makefiles`
+just setup 'Unix Makefiles'
 ```
 
 Another useful recipe is `clean` which will remove the build directory and reset
@@ -1553,11 +1572,18 @@ Here is an example of a recipe building and running the tests:
 just test
 ```
 
+Before committing, you can fix formatting and check for linting errors with:
+
+```bash
+just format
+just lint
+```
+
 ### Notebooks
 
 All Jupyter notebooks used to author the images on this page are under the
-[python/notebooks](python/notebooks) directory and are available to see
-directly online. These use the tools Python CTypes wrapper.
+[notebooks](notebooks) directory and are available to see directly online.
+These use the tools Python CTypes wrapper, which sits alongside them.
 
 ```bash
 just notebook

@@ -5,6 +5,7 @@ nav:
   - Documentation:
     - introduction.md
     - setup.md
+    - bindings.md
     - Samplers:
       - Sampler Comparison: implementations.md
       - Technical Details: details.md

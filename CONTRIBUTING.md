@@ -80,25 +80,25 @@ Coding style follows a predefined definition for both C++ and Python. And the pr
 ./scripts/check-format.sh
 ```
 
-If there are any formatting errors, these should ideally be resolved prior to committing and pushing the code, as the CI process will not allow it to be merged otherwise. Any issues can be automatically fixed using the following script:
+If there are any formatting errors, these should ideally be resolved prior to committing and pushing the code, as the CI process will not allow it to be merged otherwise. Any issues can be automatically fixed using the following recipe:
 
 ```bash
-./scripts/fix-format.sh
+just format
 ```
 
-For automated formatting upon save in your editor, make sure your development environment is set up to use both ClangFormat and Black. This can be done using the [Language Server Protocol](https://microsoft.github.io/language-server-protocol).
+For automated formatting upon save in your editor, make sure your development environment is set up to use both ClangFormat and Ruff. This can be done using the [Language Server Protocol](https://microsoft.github.io/language-server-protocol).
 
 ## Linting
 
-Code linting is evaluated against a set of rules for both C++ and Python. These rules are checked during the CI process, similarly to [formatting](#coding-style). Prior to committing code changes, you can validate those changes do not cause any linting errors using this script:
+Code linting is evaluated against a set of rules for both C++ and Python. These rules are checked during the CI process, similarly to [formatting](#coding-style). Prior to committing code changes, you can validate those changes do not cause any linting errors using this recipe:
 
 ```bash
-./scripts/check-lint.sh
+just lint
 ```
 
 If there are errors, these should ideally be addressed prior to committing the changes. If this is not done then the CI process will fail and prevent those changes from merging.
 
-For automated diagnostic checks in your editor, make sure your development environment is set up to integrate both ClangTidy and Flake8. This can be done using [Language Server Protocol](https://microsoft.github.io/language-server-protocol).
+For automated diagnostic checks in your editor, make sure your development environment is set up to integrate ClangTidy, Ruff and ty. This can be done using [Language Server Protocol](https://microsoft.github.io/language-server-protocol).
 
 ## Coverage
 

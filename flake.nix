@@ -63,7 +63,6 @@
           ];
           shellHook = ''
             export TOOLSPATH=$PWD/build/src/tools/lib
-            export PYTHONPATH=$PYTHONPATH:$PWD/python
             git lfs install > /dev/null
           '';
         };
