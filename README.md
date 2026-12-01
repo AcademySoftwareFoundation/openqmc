@@ -323,6 +323,26 @@ can't bind to one another. The static `liboqmc` library does this for you.
 When compiling with hidden visibility, define `OQMC_CABI_EXPORT_SYMBOLS` to
 export only the C functions from a shared library.
 
+### Library build options
+
+When adding the library using CMake, there are a set of configuration options
+which apply to downstream projects. The options are:
+
+- `OPENQMC_ARCH_TYPE`: Sets the architecture to optimise for on the CPU, or to
+  target NVIDIA GPUs. Option values can be `Scalar`, `SSE`, `AVX`, `ARM` or
+  `GPU`. Default value is `Scalar`.
+- `OPENQMC_BUILD_CABI`: Builds the C ABI library for use from C and other
+  languages. Option values can be `ON` or `OFF`. Default value is `OFF`.
+- `OPENQMC_CABI_SAMPLER`: Sets the sampler wrapped by the C ABI library. Option
+  values can be `PMJ`, `PMJBN`, `SOBOL`, `SOBOLBN`, `LATTICE` or `LATTICEBN`.
+  Default value is `PMJBN`.
+- `OPENQMC_CABI_SHARED_LIB`: You can request a shared C library instead of the
+  default static. This also automatically enables PIC. Option values can be `ON`
+  or `OFF`. Default value is `OFF`.
+- `OPENQMC_CABI_FORCE_PIC`: When compiling a static C library and the downstream
+  project is a shared library, you can force enable PIC. Option values can be
+  `ON` or `OFF`. Default value is `OFF`.
+
 ### Add Zig package
 
 Zig projects can depend on the library with the Zig package manager, which
@@ -407,26 +427,6 @@ default is `pmjbn`. Libraries should leave the sampler to the final binary.
 
 A working example is in the [examples/rust](examples/rust) directory, and is
 continuously validated.
-
-### Library build options
-
-When adding the library using CMake, there are a set of configuration options
-which apply to downstream projects. The options are:
-
-- `OPENQMC_ARCH_TYPE`: Sets the architecture to optimise for on the CPU, or to
-  target NVIDIA GPUs. Option values can be `Scalar`, `SSE`, `AVX`, `ARM` or
-  `GPU`. Default value is `Scalar`.
-- `OPENQMC_BUILD_CABI`: Builds the C ABI library for use from C and other
-  languages. Option values can be `ON` or `OFF`. Default value is `OFF`.
-- `OPENQMC_CABI_SAMPLER`: Sets the sampler wrapped by the C ABI library. Option
-  values can be `PMJ`, `PMJBN`, `SOBOL`, `SOBOLBN`, `LATTICE` or `LATTICEBN`.
-  Default value is `PMJBN`.
-- `OPENQMC_CABI_SHARED_LIB`: You can request a shared C library instead of the
-  default static. This also automatically enables PIC. Option values can be `ON`
-  or `OFF`. Default value is `OFF`.
-- `OPENQMC_CABI_FORCE_PIC`: When compiling a static C library and the downstream
-  project is a shared library, you can force enable PIC. Option values can be
-  `ON` or `OFF`. Default value is `OFF`.
 
 ## Versioning
 
