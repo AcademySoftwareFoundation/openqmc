@@ -7,6 +7,7 @@
     <tab type="user" url="@ref samplers" title="Sampler API"/>
     <tab type="user" url="@ref rngs" title="Rng API"/>
     <tab type="user" url="@ref utilities" title="Utilities API"/>
+    <tab type="user" url="@ref capi" title="C API"/>
     <tab type="pages" visible="yes" title="" intro=""/>
     <tab type="modules" visible="yes" title="" intro="">
       <tab type="modulelist" visible="yes" title="" intro=""/>

@@ -181,7 +181,8 @@ git clone git@github.com:AcademySoftwareFoundation/openqmc.git
 There are three methods for adding the library as an upstream
 dependency to another C++ project. Examples of each of these are in the
 [examples/cmake](examples/cmake) directory. These are working examples and are
-continuously validated. For C, Zig and Rust, see the dedicated sections below.
+continuously validated. For C, see the dedicated section below, and for Zig and
+Rust, see [language bindings](#add-zig-package).
 
 ### Add library as a submodule
 
@@ -343,6 +344,29 @@ which apply to downstream projects. The options are:
   project is a shared library, you can force enable PIC. Option values can be
   `ON` or `OFF`. Default value is `OFF`.
 
+## Versioning
+
+Version numbers follow [Semantic Versioning](http://semver.org/) to indicate
+how changes affect the API between releases of the library. Given a version
+number MAJOR.MINOR.PATCH, incrementing a version means:
+
+1. MAJOR indicates an incompatible API change.
+2. MINOR indicates a backwards compatible feature addition.
+3. PATCH indicates a backwards compatible bug fix.
+
+Additional labels for pre-release and build metadata may be present as
+extensions to the MAJOR.MINOR.PATCH format.
+
+You can access details on what changed for each new version at
+[CHANGELOG.md](CHANGELOG.md). This follows the format from [Keep a
+Changelog](https://keepachangelog.com/en/1.0.0/).
+<!-- MKDOCS_SPLIT_END -->
+
+## Language bindings
+
+<!-- MKDOCS_SPLIT: bindings.md -->
+The Zig and Rust packages build on the [C library](#add-c-library).
+
 ### Add Zig package
 
 Zig projects can depend on the library with the Zig package manager, which
@@ -427,23 +451,6 @@ default is `pmjbn`. Libraries should leave the sampler to the final binary.
 
 A working example is in the [examples/rust](examples/rust) directory, and is
 continuously validated.
-
-## Versioning
-
-Version numbers follow [Semantic Versioning](http://semver.org/) to indicate
-how changes affect the API between releases of the library. Given a version
-number MAJOR.MINOR.PATCH, incrementing a version means:
-
-1. MAJOR indicates an incompatible API change.
-2. MINOR indicates a backwards compatible feature addition.
-3. PATCH indicates a backwards compatible bug fix.
-
-Additional labels for pre-release and build metadata may be present as
-extensions to the MAJOR.MINOR.PATCH format.
-
-You can access details on what changed for each new version at
-[CHANGELOG.md](CHANGELOG.md). This follows the format from [Keep a
-Changelog](https://keepachangelog.com/en/1.0.0/).
 <!-- MKDOCS_SPLIT_END -->
 
 ## API reference

@@ -47,6 +47,11 @@
 
 // NOLINTBEGIN: C style naming
 
+/// @defgroup capi C API
+/// C ABI for using the samplers from C, and other languages with a C foreign
+/// function interface. Mirrors the sampler API, see @ref samplers.
+/// @{
+
 /// Sampler value.
 ///
 /// A trivially copyable value type. Copy it by assignment, pass it by
@@ -279,6 +284,8 @@ OQMC_CABI void oqmc_sampler_draw_rnd_u(const oqmc_sampler* sampler, int size,
 /// @param [out] rnd Output array of at least size elements.
 OQMC_CABI void oqmc_sampler_draw_rnd_f(const oqmc_sampler* sampler, int size,
                                        float* rnd);
+
+/// @}
 
 // NOLINTEND
 
