@@ -1317,7 +1317,7 @@ The directories are:
 - `images`: Documentation images generated using the tools and notebooks.
 - `include`: OpenQMC library source code.
 - `mkdocs`: Extra pages and assets for the MkDocs documentation site.
-- `python`: Jupyter notebooks and Python wrapper for tooling.
+- `notebooks`: Jupyter notebooks and Python wrapper for tooling.
 - `scripts`: Utility scripts for command line and CI usage.
 - `specs`: Design specifications, such as for the C ABI.
 - `src`: Source for the C ABI library.
@@ -1410,7 +1410,8 @@ key tools:
 
 You can access the library's C API via a Python CTypes wrapper. On Unix this
 just requires the `TOOLSPATH` environment variable to point towards the shared
-library binary and importing the [python/wrapper.py](python/wrapper.py) module.
+library binary and importing the [notebooks/wrapper.py](notebooks/wrapper.py)
+module.
 
 This library is also linked against multiple CLI commands found in the
 [src/tools/cli](src/tools/cli) folder. Once you have compiled the tools, you
@@ -1581,8 +1582,8 @@ just lint
 ### Notebooks
 
 All Jupyter notebooks used to author the images on this page are under the
-[python/notebooks](python/notebooks) directory and are available to see
-directly online. These use the tools Python CTypes wrapper.
+[notebooks](notebooks) directory and are available to see directly online.
+These use the tools Python CTypes wrapper, which sits alongside them.
 
 ```bash
 just notebook

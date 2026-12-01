@@ -126,7 +126,7 @@ fix_source_links() {
             # Replace relative paths with full GitHub URLs for source code links
             line=$(echo "$line" | sed -E "s|\]\((src/[^)]+)\)|](${github_base}/\1)|g")
             line=$(echo "$line" | sed -E "s|\]\((include/[^)]+)\)|](${github_base}/\1)|g")
-            line=$(echo "$line" | sed -E "s|\]\((python/[^)]+)\)|](${github_base}/\1)|g")
+            line=$(echo "$line" | sed -E "s|\]\((notebooks(/[^)]+)?)\)|](${github_base}/\1)|g")
             line=$(echo "$line" | sed -E "s|\]\((examples/[^)]+)\)|](${github_base}/\1)|g")
             line=$(echo "$line" | sed -E "s|\]\((doxygen/[^)]+)\)|](${github_base}/\1)|g")
             # Handle CHANGELOG.md and other markdown files at root

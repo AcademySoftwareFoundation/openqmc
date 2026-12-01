@@ -35,17 +35,17 @@
 
 # open up a jupyter notebook
 @notebook: build
-  jupyter lab --ip 0.0.0.0 --allow-root python/notebooks
+  jupyter lab --ip 0.0.0.0 --allow-root notebooks
 
 # run notebook and save readme images
 @readme-images: build
-  SAVEPLOT=light jupyter execute python/notebooks/readme-images.ipynb
-  SAVEPLOT=dark jupyter execute python/notebooks/readme-images.ipynb
+  SAVEPLOT=light jupyter execute notebooks/readme-images.ipynb
+  SAVEPLOT=dark jupyter execute notebooks/readme-images.ipynb
 
 # run notebook and save performance images
 @performance-images: build
-  SAVEPLOT=light jupyter execute python/notebooks/performance.ipynb
-  SAVEPLOT=dark jupyter execute python/notebooks/performance.ipynb
+  SAVEPLOT=light jupyter execute notebooks/performance.ipynb
+  SAVEPLOT=dark jupyter execute notebooks/performance.ipynb
 
 # build docs
 @docs:
