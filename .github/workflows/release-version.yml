@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright Contributors to the OpenQMC Project.
+
+# Releases take their version from the tag, so check that the package
+# versions in the repo match it. Runs when the tag is pushed, before the
+# GitHub release is created. See RELEASE.md.
+
+name: Check Release Version
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check-version:
+    name: Check package versions match the tag
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Compare versions
+        run: |
+          expected=${GITHUB_REF_NAME#v}
+          status=0
+          check() {
+            if [ "$2" != "$expected" ]; then
+              echo "::error file=$1::$1 has version '$2', expected '$expected'"
+              status=1
+            fi
+          }
+          check CMakeLists.txt "$(sed -n 's/^project(OpenQMC VERSION \([^ ]*\) .*/\1/p' CMakeLists.txt)"
+          check build.zig.zon "$(sed -n 's/^ *\.version = "\(.*\)",$/\1/p' build.zig.zon)"
+          check Cargo.toml "$(sed -n '0,/^version = /s/^version = "\(.*\)"$/\1/p' Cargo.toml)"
+          exit $status
+        shell: bash
