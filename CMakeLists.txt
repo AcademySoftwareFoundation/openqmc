@@ -5,7 +5,7 @@ cmake_minimum_required(VERSION 3.24)
 
 # Create the project and set the version
 
-project(OpenQMC VERSION 0.1.0 LANGUAGES CXX)
+project(OpenQMC VERSION 0.7.1 LANGUAGES CXX)
 
 # Prevent in source builds
 # https://cliutils.gitlab.io/modern-cmake/chapters/basics/structure.html

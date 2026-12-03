@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Improve quality of uniform float distribution in `oqmc::uintToFloat`.
+- Set the CMake, Zig and Cargo package versions to the release version. They were `0.1.0`, so `find_package(OpenQMC 0.7)` failed.
 
 ### Security
 

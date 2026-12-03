@@ -3,7 +3,7 @@
 
 .{
     .name = .openqmc,
-    .version = "0.1.0",
+    .version = "0.7.1",
     .fingerprint = 0x3040b1d1e014e24f,
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
