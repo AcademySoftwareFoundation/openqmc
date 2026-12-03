@@ -29,7 +29,10 @@ When creating a new release, the following procedure should be followed:
 1. Evaluate the version number for the release based on semantic versioning and
    the included changes.
 2. Push up a PR adding the version number for Unreleased changes, starting a
-   new Unreleased section.
+   new Unreleased section. In the same PR, set the version in
+   `CMakeLists.txt`, `build.zig.zon` and `Cargo.toml`, and run
+   `cargo update -p openqmc` here and in `examples/rust` to update the
+   lockfiles. CI checks these versions against the tag.
 3. Once the PR is merged to main, tag the commit using the new version number
    (see [Tagging](#tagging)).
 4. Create a release on GitHub with notes following the format described in
