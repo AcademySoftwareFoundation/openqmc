@@ -1650,9 +1650,9 @@ Steering Committee (TSC). The leadership roster, project roles, and decision
 making process are described in [GOVERNANCE.md](GOVERNANCE.md), with the binding
 details set out in the project's [Technical Charter](https://github.com/AcademySoftwareFoundation/foundation/blob/main/project_charters/openqmc_charter.pdf).
 
-TSC meetings are open to the community. Meeting notes, minutes and the schedule
-are maintained on the project's Confluence space: [OpenQMC on
-Confluence](https://lf-aswf.atlassian.net/wiki/spaces/OpenQMC/overview).
+TSC meetings are open to the public. The schedule and joining details are on
+the [project calendar](https://zoom-lfx.platform.linuxfoundation.org/meetings/openqmc),
+and meeting notes are on [Confluence](https://lf-aswf.atlassian.net/wiki/spaces/OpenQMC/overview).
 
 ## Contributing
 

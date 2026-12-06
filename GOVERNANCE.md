@@ -54,6 +54,10 @@ The current TSC members are:
 
 The TSC may elect a TSC Chair (and optionally a co-chair) who will be the primary point of contact for the project and its representative to the Academy Software Foundation's Technical Advisory Council (TAC). The TSC Chair is responsible for the overall project health and direction, coordination of activities, presiding over TSC meetings, and working with other projects and committees as needed for the continued growth of the project.
 
+### TSC meetings
+
+TSC meetings are open to the public. The schedule and joining details are on the [project calendar](https://zoom-lfx.platform.linuxfoundation.org/meetings/openqmc), and meeting notes are on [Confluence](https://lf-aswf.atlassian.net/wiki/spaces/OpenQMC/overview).
+
 # Release process
 
 Project releases will occur on a scheduled basis as agreed to by the committers.
