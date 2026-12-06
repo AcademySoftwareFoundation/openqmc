@@ -131,7 +131,6 @@ fix_source_links() {
             line=$(echo "$line" | sed -E "s|\]\((doxygen/[^)]+)\)|](${github_base}/\1)|g")
             # Handle CHANGELOG.md and other markdown files at root
             line=$(echo "$line" | sed -E "s|\]\(CHANGELOG\.md\)|](${github_base}/CHANGELOG.md)|g")
-            line=$(echo "$line" | sed -E "s|\]\(SUPPORT\.md\)|](${github_base}/SUPPORT.md)|g")
             line=$(echo "$line" | sed -E "s|\]\(GOVERNANCE\.md\)|](${github_base}/GOVERNANCE.md)|g")
             echo "$line"
         done < "$file" > "$temp_file"
