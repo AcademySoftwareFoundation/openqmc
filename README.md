@@ -1618,6 +1618,31 @@ OpenQMC doesn't solve your problem, one of these might be a better option:
 - [Pbrt](https://github.com/mmp/pbrt-v4) is a seminal resource on all things
   rendering, but is written for educational purposes.
 
+## Support
+
+There are a few ways to connect with the OpenQMC project:
+
+- Add yourself to the OpenQMC [mailing list](https://lists.aswf.io/g/openqmc-discussion).
+- Join the OpenQMC [Slack channel](https://academysoftwarefdn.slack.com/archives/C09BXDAMFTP).
+- Create a new GitHub [issue](https://github.com/AcademySoftwareFoundation/openqmc/issues).
+
+### How to ask for help
+
+If you have trouble installing, building, or using OpenQMC, but there's not yet
+reason to suspect you've encountered a genuine bug, start by posting a question
+to the mailing list or Slack channel. This is the place for questions such as
+"How do I...".
+
+### How to report a bug or make a request
+
+OpenQMC manages bugs and enhancements using its
+[issue](https://github.com/AcademySoftwareFoundation/openqmc/issues) tracker.
+
+### How to report a security vulnerability
+
+If you think you've found a potential vulnerability in OpenQMC, refer to
+[SECURITY.md](SECURITY.md) to responsibly disclose it.
+
 ## Leadership
 
 OpenQMC is an Academy Software Foundation project, governed by a Technical
@@ -1643,9 +1668,6 @@ please see the following pages:
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), covers the code of conduct that we
   are committed to upholding as participants of the project's development, and
   as members of the larger community.
-
-If instead you want to submit an issue or a request, report it by creating a
-new GitHub [issue](https://github.com/AcademySoftwareFoundation/openqmc/issues).
 
 [^1]: Brent Burley. 2020.  
 Practical Hash-based Owen Scrambling. JCGT.  

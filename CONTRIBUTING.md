@@ -9,7 +9,7 @@ Thank you for your interest in contributing to OpenQMC. This document explains t
 
 For a description of the roles and responsibilities of the various members of the OpenQMC community, see the [governance policies](GOVERNANCE.md), which document the project's roles as the [Technical Charter](https://github.com/AcademySoftwareFoundation/foundation/blob/main/project_charters/openqmc_charter.pdf) permits. Briefly, Contributors are anyone who submits content to the project, Committers review and approve such submissions, and the Technical Steering Committee provides general project oversight.
 
-If you just need help or have a question, refer to [SUPPORT.md](SUPPORT.md). To report a security vulnerability, refer to [SECURITY.md](SECURITY.md).
+If you just need help or have a question, refer to [Support](README.md#support). To report a security vulnerability, refer to [SECURITY.md](SECURITY.md).
 
 ## Project committers
 
