@@ -64,7 +64,7 @@ TSC meetings are open to the public. The schedule and joining details are on the
 
 # Release process
 
-Project releases will occur on a scheduled basis as agreed to by the committers.
+The TSC agrees major releases. See [RELEASE.md](RELEASE.md) for the release cadence and process.
 
 # Conflict resolution and voting
 
