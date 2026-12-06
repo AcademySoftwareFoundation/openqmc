@@ -3,6 +3,7 @@
 Thank you for your interest in contributing to OpenQMC. This document explains the contribution process and procedures:
 
 * [How to contribute a bug fix or change](#how-to-contribute-a-bug-fix-or-change)
+* [AI tools](#ai-tools)
 * [Development workflow](#developer-workflow)
 * [Coding style](#coding-style)
 * [Documentation style](#documentation-style)
@@ -31,10 +32,19 @@ Each contribution must meet the [coding style](#coding-style) and include...
 * A [Developer Certificate of Origin signoff](https://github.com/AcademySoftwareFoundation/tac/blob/main/process/contributing.md#contribution-sign-off).
 * Submitted to the project as a pull request.
 * Clear description of changes in a [signed commit](https://docs.github.com/en/authentication/managing-commit-signature-verification).
+* An `Assisted-by` line if an AI tool materially helped, as the [AI policy](AI_POLICY.md) describes.
 
 OpenQMC is licensed under the [Apache 2.0](LICENSE) license. Contributions should abide by that standard license.
 
 Project committers review contributions in a timely manner, and advise of any changes needed to merge the request.
+
+## AI tools
+
+You can use AI coding tools to help with your contribution. Read the [AI policy](AI_POLICY.md) before you do. In short:
+
+* You're responsible for what you submit, and must understand and be able to explain it.
+* Disclose AI assistance with an `Assisted-by: Tool / Model` line in the commit message and pull request description.
+* Interact with the project and community yourself, not through an agent.
 
 ## Developer workflow
 

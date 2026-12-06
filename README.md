@@ -1662,6 +1662,8 @@ please see the following pages:
 - [CONTRIBUTING.md](CONTRIBUTING.md), process and procedures for contributing
   work towards the project. This includes sign-off instructions, coding style,
   as well as other requirements for a pull request.
+- [AI_POLICY.md](AI_POLICY.md), policy on contributions made with AI
+  coding tools, including how to disclose their use.
 - [GOVERNANCE.md](GOVERNANCE.md), overview of the governing procedure, and
   the difference between project maintainer roles. The process of becoming a
   maintainer is outlined here.
