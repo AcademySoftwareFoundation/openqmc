@@ -50,13 +50,21 @@ The current TSC members are:
 * Mark Hills (Cleanfeed)
 * Chris Kulla (Epic Games)
 
+### Process for becoming a TSC member
+
+Any proposal for additional members of the TSC may be submitted by reaching out to a current TSC member on Slack or raising the issue at a TSC meeting. New TSC members are accepted or rejected by majority vote of the TSC.
+
 ### TSC Chair
 
 The TSC may elect a TSC Chair (and optionally a co-chair) who will be the primary point of contact for the project and its representative to the Academy Software Foundation's Technical Advisory Council (TAC). The TSC Chair is responsible for the overall project health and direction, coordination of activities, presiding over TSC meetings, and working with other projects and committees as needed for the continued growth of the project.
 
+### TSC meetings
+
+TSC meetings are open to the public. The schedule and joining details are on the [project calendar](https://zoom-lfx.platform.linuxfoundation.org/meetings/openqmc), and meeting notes are on [Confluence](https://lf-aswf.atlassian.net/wiki/spaces/OpenQMC/overview).
+
 # Release process
 
-Project releases will occur on a scheduled basis as agreed to by the committers.
+The TSC agrees major releases. See [RELEASE.md](RELEASE.md) for the release cadence and process.
 
 # Conflict resolution and voting
 
