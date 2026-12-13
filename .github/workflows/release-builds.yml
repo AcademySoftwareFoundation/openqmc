@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright Contributors to the OpenQMC Project.
+
+name: Release Builds
+
+on:
+  release:
+    types: [published]
+
+  # Allows a run to be started by hand against a release tag
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build release
+    strategy:
+      matrix:
+        sampler: [pmj, pmjbn, sobol, sobolbn, lattice, latticebn]
+        target: [x86_64-linux, aarch64-linux, x86_64-macos, aarch64-macos, x86_64-windows, aarch64-windows, wasm32-freestanding]
+
+        # Windows and WASM can't link the shared library, as it has no C
+        # runtime, so only these targets build both library types
+        include:
+          - {target: x86_64-linux, shared: true}
+          - {target: aarch64-linux, shared: true}
+          - {target: x86_64-macos, shared: true}
+          - {target: aarch64-macos, shared: true}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v25
+      - run: nix develop -ik HOME -c zig build -Dtarget=${{ matrix.target }} -Dsampler=${{ matrix.sampler }} -Doptimize=ReleaseFast --prefix out
+      - run: nix develop -ik HOME -c zig build -Dtarget=${{ matrix.target }} -Dsampler=${{ matrix.sampler }} -Doptimize=ReleaseFast --prefix out -Dshared=true
+        if: ${{ matrix.shared }}
+
+      # Archive and upload the build to the release
+      - run: |
+          name=openqmc-${GITHUB_REF_NAME#v}-${{ matrix.sampler }}-${{ matrix.target }}
+          cp LICENSE out && mv out $name && tar -czf $name.tar.gz $name
+          gh release upload $GITHUB_REF_NAME $name.tar.gz
+        env: {GH_TOKEN: "${{ github.token }}"}
