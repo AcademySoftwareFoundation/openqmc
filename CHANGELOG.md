@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `OPENQMC_CABI_SAMPLER`, `OPENQMC_CABI_SHARED_LIB` and `OPENQMC_CABI_FORCE_PIC` CMake options, which set the sampler wrapped by `liboqmc` and its library type.
 - A Zig package for Zig 0.17, which builds `liboqmc` without CMake, including for freestanding targets such as `wasm32-freestanding`.
 - An `openqmc` Rust package, a safe Rust API over the C ABI that builds `liboqmc` without CMake.
+- Prebuilt `liboqmc` archives on each GitHub release, for each sampler on Linux, macOS and Windows (x86_64 and aarch64), and freestanding WASM.
 - `OQMC_ASSERT` in `oqmc/debug.h`, used by the library in place of `assert`. It checks nothing where no C library is available, such as on freestanding targets.
 - `just format` and `just lint` recipes for fixing formatting and checking for linting errors.
 
