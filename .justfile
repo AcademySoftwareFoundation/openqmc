@@ -2,7 +2,7 @@
 # Copyright Contributors to the OpenQMC Project.
 
 # list available recipes
-@default:
+@help:
   just --list --unsorted
 
 # setup build config, defaults to Ninja
