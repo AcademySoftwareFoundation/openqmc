@@ -1,0 +1,39 @@
+# OpenQMC
+
+> OpenQMC is a header-only C++17 library for sampling Quasi-Monte Carlo (QMC)
+> points and pseudo random numbers in graphics. It has no dependencies, runs on
+> CPU and GPU, and also has a C ABI with Zig and Rust packages.
+
+Base URL: https://academysoftwarefoundation.github.io/openqmc/
+
+- `oqmc::PmjBnSampler` in `oqmc/pmjbn.h` is the recommended sampler. All
+  samplers share one API, so you can swap them.
+- Allocate and initialise the sampler cache once, then construct a sampler for
+  each pixel and sample index. Samplers are small, so pass them by value.
+- Each domain gives up to 4 dimensions. Derive new domains for more, rather
+  than drawing more dimensions from one domain.
+
+## Docs
+
+- [Introduction](introduction.md): what OpenQMC is, with a usage example
+- [Setup](setup.md): requirements, and adding the library to a CMake project
+  or as a C library
+- [Bindings](bindings.md): Zig and Rust packages
+- [Sampler comparison](implementations.md): the samplers and how to choose one
+
+## Tutorials
+
+- [Domain sampling](domains.md): deriving, passing, and branching domains
+- [Increasing sampling rate](splitting.md): domain splitting and adaptive rates
+
+## Contributing
+
+- [Workflow](workflow.md): building, testing, tools, and notebooks
+- [Contributing](contributing.md): requirements for a contribution
+
+## Optional
+
+- [Technical details](details.md): how each sampler and the blue noise variants
+  work
+- [Roadmap](roadmap.md): project plans
+- [API reference](api-reference/): Doxygen reference, as HTML

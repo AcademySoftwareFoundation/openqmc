@@ -64,6 +64,9 @@ jobs:
       # Run MkDocs to build site
       - run: mkdocs build
 
+      # Publish Markdown versions of the pages that llms.txt links to
+      - run: cp docs/*.md site/
+
       # Setup html directory
       - run: mv ./site ./html && mv ./api-reference ./html && mv ./coverage-report ./html
 
