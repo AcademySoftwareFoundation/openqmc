@@ -3,16 +3,17 @@ site_url: https://academysoftwarefoundation.github.io/openqmc
 nav:
   - Home: index.md
   - Documentation:
-    - introduction.md
-    - setup.md
-    - bindings.md
+    - Introduction: introduction.md
+    - Setup: setup.md
+    - Bindings: bindings.md
     - Samplers:
       - Sampler Comparison: implementations.md
       - Technical Details: details.md
     - Developer:
-      - workflow.md
-      - contributing.md
-      - roadmap.md
+      - Workflow: workflow.md
+      - Contributing: contributing.md
+      - AI Policy: ai-policy.md
+      - Roadmap: roadmap.md
   - Tutorials:
     - Domain Sampling: domains.md
     - Increasing Sampling Rate: splitting.md

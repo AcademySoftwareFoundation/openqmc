@@ -5,10 +5,11 @@
 
 set -e
 
-# Split README.md and CONTRIBUTING.md into multiple markdown files for MkDocs
-# based on markers and fetch GitHub releases Usage: ./scripts/split-readme.sh
+# Split README.md, CONTRIBUTING.md and AI_POLICY.md into multiple markdown files
+# for MkDocs based on markers and fetch GitHub releases Usage:
+# ./scripts/split-readme.sh
 #
-# This script extracts sections from README.md and CONTRIBUTING.md marked
+# This script extracts sections from README.md, CONTRIBUTING.md and AI_POLICY.md marked
 # with HTML comment markers and generates separate markdown files in the
 # docs/ directory for MkDocs. It also fetches GitHub releases and generates a
 # releases.md page. Generated files are gitignored and created fresh on each
@@ -17,6 +18,7 @@ set -e
 
 readonly README_FILE="README.md"
 readonly CONTRIBUTING_FILE="CONTRIBUTING.md"
+readonly AI_POLICY_FILE="AI_POLICY.md"
 readonly DOCS_DIR="docs"
 readonly RELEASES_LIMIT=20
 
@@ -132,6 +134,8 @@ fix_source_links() {
             # Handle CHANGELOG.md and other markdown files at root
             line=$(echo "$line" | sed -E "s|\]\(CHANGELOG\.md\)|](${github_base}/CHANGELOG.md)|g")
             line=$(echo "$line" | sed -E "s|\]\(GOVERNANCE\.md\)|](${github_base}/GOVERNANCE.md)|g")
+            # AI_POLICY.md has its own page on the site
+            line=$(echo "$line" | sed -E "s|\]\(AI_POLICY\.md\)|](ai-policy.md)|g")
             echo "$line"
         done < "$file" > "$temp_file"
 
@@ -247,7 +251,7 @@ process_markdown_file() {
     ' "$source_file"
 }
 
-echo "Splitting README.md and CONTRIBUTING.md into MkDocs files..."
+echo "Splitting README.md, CONTRIBUTING.md and AI_POLICY.md into MkDocs files..."
 
 # Create index.md with front matter for custom homepage
 cat > "$DOCS_DIR/index.md" << 'EOF'
@@ -268,9 +272,10 @@ if [ ! -e "$DOCS_DIR/javascripts" ]; then
     echo "Created symlink: docs/javascripts -> ../mkdocs/javascripts"
 fi
 
-# Process both README.md and CONTRIBUTING.md
+# Process README.md, CONTRIBUTING.md and AI_POLICY.md
 process_markdown_file "$README_FILE" "README.md"
 process_markdown_file "$CONTRIBUTING_FILE" "CONTRIBUTING.md"
+process_markdown_file "$AI_POLICY_FILE" "AI_POLICY.md"
 
 echo "Successfully processed markdown files into docs/"
 
