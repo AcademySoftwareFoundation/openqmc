@@ -193,7 +193,7 @@ class SamplerInterface
 	///
 	/// @param [in] x Pixel coordinate on the x axis.
 	/// @param [in] y Pixel coordinate on the y axis.
-	/// @param [in] frame Temporal frame or iteration index. Identifies the time 
+	/// @param [in] frame Temporal frame or iteration index. Identifies the time
 	/// context for which samples are generated.
 	/// @param [in] index Sample index within that frame or iteration.
 	/// @param [in] cache Allocated and initialised cache.
