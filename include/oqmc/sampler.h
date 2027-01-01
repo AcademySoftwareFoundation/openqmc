@@ -69,6 +69,28 @@
 namespace oqmc
 {
 
+/// Identifies the temporal frame or iteration for which samples are generated.
+/// In offline rendering this typically corresponds to a rendered frame, while
+/// in real-time applications it may correspond to an iteration or time step.
+struct FrameIndex
+{
+    int value;
+
+    OQMC_HOST_DEVICE
+    explicit constexpr FrameIndex(int v) : value(v) {}
+};
+
+/// Identifies an individual sample within a frame or iteration.
+/// This value is incremented when generating additional samples for the
+/// same frame or iteration.
+struct SampleIndex
+{
+    int value;
+
+    OQMC_HOST_DEVICE
+    explicit constexpr SampleIndex(int v) : value(v) {}
+};
+
 /// Public sampler API.
 ///
 /// This is a sampler interface that defines a generic API for all sampler
@@ -171,13 +193,28 @@ class SamplerInterface
 	///
 	/// @param [in] x Pixel coordinate on the x axis.
 	/// @param [in] y Pixel coordinate on the y axis.
-	/// @param [in] frame Time index value.
-	/// @param [in] index Sample index. Must be positive.
+	/// @param [in] frame Temporal frame or iteration index. Identifies the time 
+	/// context for which samples are generated.
+	/// @param [in] index Sample index within that frame or iteration.
 	/// @param [in] cache Allocated and initialised cache.
 	/// @pre Cache has been allocated in memory accessible to the device calling
 	/// this constructor, and has also been initialised.
 	OQMC_HOST_DEVICE SamplerInterface(int x, int y, int frame, int index,
 	                                  const void* cache);
+
+	/// Construct a sampler using strongly typed frame and sample indices.
+	///
+	/// This overload helps prevent accidentally swapping the frame and sample
+	/// index arguments. The resulting sampler has the same behaviour as the
+	/// integer-based constructor.
+	///
+	/// @param [in] x Pixel coordinate on the x axis.
+	/// @param [in] y Pixel coordinate on the y axis.
+	/// @param [in] frame Temporal frame or iteration index.
+	/// @param [in] index Sample index within that frame or iteration.
+	/// @param [in] cache Allocated and initialised cache.
+	OQMC_HOST_DEVICE SamplerInterface(int x, int y, FrameIndex frame,
+	                                  SampleIndex index, const void* cache);
 
 	/// Derive a sampler object as a new domain.
 	///
@@ -380,6 +417,14 @@ SamplerInterface<Impl>::SamplerInterface(int x, int y, int frame, int index,
     : impl(x, y, frame, index, cache)
 {
 	OQMC_ASSERT(index >= 0);
+}
+
+template <typename Impl>
+SamplerInterface<Impl>::SamplerInterface(
+    int x, int y, FrameIndex frame, SampleIndex index,
+    const void* cache)
+    : SamplerInterface(x, y, frame.value, index.value, cache)
+{
 }
 
 template <typename Impl>
